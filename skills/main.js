@@ -63,7 +63,7 @@ document.querySelector('[data-ways]').href='#install';
 var lists=document.querySelectorAll('ul.tools details'),before=[];
 addEventListener('beforeprint',function(){before=[].map.call(lists,function(d){var w=[d.open,d.getAttribute('name')];d.removeAttribute('name');d.open=true;return w})});
 addEventListener('afterprint',function(){before.forEach(function(w,i){lists[i].open=w[0];if(w[1])lists[i].setAttribute('name',w[1])});before=[]});
-['click','focusin'].forEach(function(n){document.addEventListener(n,function(e){document.querySelectorAll('ul.tools details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})});
+['click','focusin'].forEach(function(n){document.addEventListener(n,function(e){if(n==='focusin'&&!e.target.matches(':focus-visible'))return;document.querySelectorAll('ul.tools details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('ul.tools details[open]');if(d){var inside=d.contains(document.activeElement);d.open=false;if(inside)d.firstElementChild.focus()}});
 
 /* ---------- copy ---------- */
@@ -158,7 +158,7 @@ var RES={
  merge:{skill:'merge-work',ph:'[which change]',field:'Which change',why:'It takes the change through its check and hands it over, ready to merge, that is, to go into the main version of your project. It merges only what you picked.',tip:'Add “and merge it”, and your yes holds for this one change.',run:['A serious fault, and you are in a hurry','7-a-serious-fault-and-you-are-in-a-hurry'],also:'Only a verdict on a change somebody else built? <code>review-work</code>.'},
  progress:{skill:'progress-report',ph:'[your plan]',field:'Your plan',why:'It reads your written plan, checks the proof for each task and shows how far it really is. It changes nothing.',also:'No written plan yet? <code>plan-work</code> writes one down.'},
  plan:{skill:'plan-work',ph:'[the work]',field:'The work',why:'It writes down the goal, when it is done, what is left out and the next step, so that another session can go on. It puts the steps in order when that is unclear.',also:'Want to know how far a written plan really is? <code>progress-report</code>.'},
- fact:{skill:'research-question',ph:'[your question]',field:'Your question',why:'It looks at what your project already has, then outside. The answer comes first, then the sources, the gaps and how sure it is. The decision stays with you.',also:'Just a quick question that nothing hangs on? Ask your AI, without a skill.'},
+ fact:{skill:'research-question',ph:'[your question]',field:'Your question',why:'It looks at what your project already has, then outside. The answer comes first, then the sources, the gaps and how sure it is. The decision stays with you.',also:'Just a quick question, with nothing at stake? Ask your AI, without a skill.'},
  verdict:{skill:'review-work',ph:'[the change or document]',field:'The change or document',why:'It reads the change, runs the checks, tries to break it and gives a verdict. It reports faults and does not repair them, apart from trifles.',tip:'Start it in a new session, one that did not build the change.',also:'Worried about security? Ask for a security review: <code>review-security</code>.'}
 };
 
@@ -250,7 +250,7 @@ draw(false);
 
 /* ---------- levels. 0 normal, 1 thorough (open at first), 2 hardcore, 3 extreme ---------- */
 /* the first ones are yours at every level; "mine" says how many are yours. The rest lies with the advisor. */
-var THINGS=['What a booking costs','When customer data is erased','What people read afterwards','Until when they can cancel','How the page looks','Where bookings are stored','What stops double bookings','Which tests must pass','The stages and their order','Which agent does what'];
+var THINGS=['What a booking costs','When customer data is erased','What people read afterwards','How late they can cancel','How the page looks','Where bookings are stored','What stops double bookings','Which tests must pass','The stages and their order','Which agent does what'];
 var LEVELS=[
 {sun:1,n:'thorough',r:'the owner',s:'You decide what people see, pay and agree to.',mine:5,q:'Somebody has just booked. What should they read in that moment?',m:'Many questions, none of which needs special knowledge. If you name no level, the advisor asks which one you want. If you do not answer, it takes this one.',runs:['The technical part comes to you as a list that you can change.','It is told to start nothing before your yes.']},
 {sun:2,n:'hardcore',r:'the engineer',s:'You decide the technical part too.',mine:8,q:'Two people book the same hour at once. A lock in the database, or a unique index?',m:'For programmers and other professionals, in the terms of the field. You can hand the technical part back at the first technical question.',runs:['It shows its usual choice, and recommends another way if that is better. You pick.','You pick who checks: a reviewer, a tester, or neither.']},
@@ -662,7 +662,7 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)');
 var root=document.documentElement,line=document.querySelector('.again'),rp=line.querySelector('.rp');
 var met=0,hand=0,key=0,HOLD=500;  /* ms the catch holds at least */
 /* down: what is taking the page downwards just now, 'wheel', 'touch' or nothing */
-var down='',past=false,ride=0,finger=null,wheeled=0,tail=false;
+var down='',past=false,ride=0,finger=null,wheeled=0,sank=false,tail=false;
 function atEnd(){return scrollY+innerHeight>=root.scrollHeight-2}
 function open(){return root.classList.contains('open')}
 function touched(){hand=performance.now();arrive()}
@@ -732,7 +732,7 @@ addEventListener('keydown',function(e){
   key=performance.now();other();
 },true);
 /* a link, a key or the scroll bar goes its own way: nothing of the last turn is left over */
-function other(){hand=0;down='';tail=wheeled>0&&performance.now()-wheeled<=200;stop()}
+function other(){hand=0;down='';tail=sank&&performance.now()-wheeled<=200;stop()}
 addEventListener('mousedown',other,true);addEventListener('click',other,true);
 /* not for the bar of a phone browser that comes and goes */
 var wide=innerWidth,high=innerHeight;
@@ -745,7 +745,7 @@ addEventListener('wheel',function(e){
   if(!e.deltaY||calm.matches)return;
   /* the run-out of a turn that a key, a link or the scroll bar has ended moves nothing any more */
   if(tail&&e.deltaY>0&&performance.now()-wheeled<=200){wheeled=performance.now();return}
-  tail=false;
+  tail=false;sank=e.deltaY>0;
   wheeled=live=performance.now();down=e.deltaY>0?'wheel':'';
   /* turned on where the way home has already begun */
   if(!down)stop();else if(!ride&&!homing()){if(open()&&over())start();else touched()}
@@ -772,8 +772,8 @@ addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',
 /* ===== HELP WITH SCROLLING: start =====
    One light turn of the wheel carries the page to the next part, down or up: first screen, box "How to use" in the middle, then each
    part with its heading at the top. While it glides, the visitor's own turning is left out, so nothing adds up. A part longer than
-   the window is scrolled by hand; going back up one comes to its end. A hard turn gets no help, nor do keys, links, the scroll bar
-   or reduced motion.
+   the window is scrolled by hand; going back up one comes to its end. A hard turn gets no help, nor do fingers, keys, links, the
+   scroll bar or reduced motion.
    The catch at the end is a stop too. Once it is open, one more light turn leads through the evening and over to the top; a turn
    upwards on the way leads back to the catch.
    Browsers let a page hold back a turn only from its very first event. So it is decided there whose turn it is, never in the middle:
@@ -781,7 +781,6 @@ addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',
 (function(){
 var calm=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentElement,
     HARD=2500,   /* px a second: from here on the turn is a hard one */
-    SWIPE=2500,  /* the same for a finger */
     LONG=1050,   /* ms for a short way, up to 350 more for a long one */
     HOME=1450,   /* ms from the catch through the evening down to the sun */
     QUIET=200,   /* ms without an event: the next one begins a new turn */
@@ -789,7 +788,7 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentEle
     AIR=24;      /* px over a heading that stands at the top */
 /* [what stands at the top, what ends the part]; the box stands in the middle, and the last part is open to the end of the page */
 var PARTS=[['#begin h2','.begin .apps'],['.levels .head','.levels .small'],['.skills .head','.skills .group:not([hidden])'],['.limits h2','.limits .two'],['.why h2',null]];
-var stops=null,mode='free',way=0,reversing=false,cut=false,last=0,low=0,rises=0,when=0,began=0,peak=0,from0=0,owed=0,turns=[],ride=0,done=0,rested=0,finger=false,ready=false,wide=innerWidth,high=innerHeight;
+var stops=null,mode='free',way=0,reversing=false,cut=false,last=0,low=0,rises=0,when=0,began=0,peak=0,from0=0,owed=0,turns=[],ride=0,done=0,rested=0,ready=false,wide=innerWidth,high=innerHeight;
 function el(s){var l=s?document.querySelectorAll(s):[];return l[l.length-1]}
 /* each stop: a = where the part begins, z = the lowest place from which its end is still read */
 function find(){
@@ -841,14 +840,14 @@ function glide(to,snap){
 function speed(now){
   while(turns.length&&now-turns[0][0]>100)turns.shift();
   return turns.reduce(function(a,t){return a+t[1]},0)*10}
-/* a turn or a finger that the browser scrolled by itself: once all is still, the page goes the rest of the way to the next part */
+/* a turn that the browser scrolled by itself: once all is still, the page goes the rest of the way to the next part */
 function settle(){
   clearTimeout(rested);var y=scrollY,d=way;
   rested=setTimeout(function(){
-    if(finger||ride||calm.matches||root.classList.contains('carried'))return;
+    if(ride||calm.matches||root.classList.contains('carried'))return;
     if(Math.abs(scrollY-y)>1){settle();return}
     if(!d)return;
-    if(peak>=limit){
+    if(peak>=HARD){
       /* a hard turn that ended between two parts: on to the next one, unless it has hardly left the part before */
       var s=spots(),j,n;
       for(j=0;j<s.length-1;j++)if(y>s[j].z+NEAR&&y<s[j+1].a-NEAR){n=(y-s[j].z)/(s[j+1].a-s[j].z)>(d>0?.3:.7)?s[j+1].a:s[j].z;glide(n,true);return}
@@ -877,7 +876,7 @@ function turned(e){
   if(back)halt();
   if(ride&&fresh){if(e.cancelable)e.preventDefault();low=rises=0;mode='ours';began=0;return}
   if(fresh){
-    began=now;peak=0;limit=HARD;reversing=!!back;from0=scrollY;owed=0;low=rises=0;turns.length=0;peakstep=0;ready=rest&&atCatch();
+    began=now;peak=0;reversing=!!back;from0=scrollY;owed=0;low=rises=0;turns.length=0;peakstep=0;ready=rest&&atCatch();
     var to=e.cancelable?back?spots().c:next(scrollY,d,0):null;
     mode=to===null?'free':'ours';
     if(to!==null)glide(to);
@@ -892,14 +891,9 @@ function turned(e){
   if(mode==='free'){if(!ride)settle();return}
   owed+=dy;if(e.cancelable)e.preventDefault();
 }
-var peakstep=0,fy=0,limit=HARD,many=false;
-addEventListener('touchstart',function(e){halt();clearTimeout(rested);cut=reversing=false;many=e.touches.length>1;finger=true;ready=atCatch();fy=e.touches[0].clientY;limit=SWIPE;turns.length=0;way=0;peak=0},{passive:true});
-addEventListener('touchmove',function(e){
-  var y=e.touches[0].clientY,now=performance.now();if(many||y===fy)return;
-  way=y<fy?1:-1;turns.push([now,Math.abs(y-fy)]);peak=Math.max(peak,speed(now));fy=y;
-},{passive:true});
-function lift(e){if(!e.touches.length){finger=false;if(way&&!many)settle()}}
-addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',function(){finger=false;way=0;other()},{passive:true});
+var peakstep=0;
+/* a finger scrolls as it does on every page: it only stops what is gliding */
+addEventListener('touchstart',other,{passive:true});
 function other(){halt();clearTimeout(rested);mode='free';cut=true;reversing=false}
 addEventListener('keydown',function(e){if(e.key!=='Shift'&&e.key!=='Control'&&e.key!=='Alt'&&e.key!=='Meta')other()},true);
 addEventListener('mousedown',other,true);

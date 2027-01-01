@@ -193,7 +193,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 var(--sans)}
 .button{margin-top:1.3rem;min-height:50px;padding:.6rem 1.5rem;background:var(--go);color:#fff;border:0;border-radius:var(--r);font-weight:650}
 
 .why{padding:3.5rem 0;background:linear-gradient(transparent,light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3)))}
-.why h2{font-size:1.45rem}.why p{margin-top:.6rem;max-width:34em}.why p>a{display:inline-block;padding:.2rem 0}
+.why h2{font-size:1.45rem}.why p{margin-top:.6rem;max-width:34em}
 footer{padding:1.4rem 0 9rem;background:light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3))}
 footer .wrap{border-top:1px solid var(--hair);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem 2.5rem;justify-content:space-between}
 
