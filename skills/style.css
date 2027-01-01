@@ -193,7 +193,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 var(--sans)}
 .button{margin-top:1.3rem;min-height:50px;padding:.6rem 1.5rem;background:var(--go);color:#fff;border:0;border-radius:var(--r);font-weight:650}
 
 .why{padding:3.5rem 0;background:linear-gradient(transparent,light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3)))}
-.why h2{font-size:1.45rem}.why p{margin-top:.6rem;max-width:34em}
+.why h2{font-size:1.45rem}.why p{margin-top:.6rem;max-width:34em}.why p>a{display:inline-block;padding:.2rem 0}
 footer{padding:1.4rem 0 9rem;background:light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3))}
 footer .wrap{border-top:1px solid var(--hair);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem 2.5rem;justify-content:space-between}
 
@@ -411,7 +411,7 @@ footer .wrap{width:min(100% - 2.5rem,72rem);border-color:var(--hair)}footer a{co
 }
 /* only while it moves */
 .move .mv{will-change:translate,scale,transform,opacity}
-@media print{.turn,.move .turn,.open .eve,.loops .again,.sk-bar,.levels .live{display:none!important}.panel{opacity:1!important;translate:none!important}.fl,.stagebox{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;animation:none!important}}
+@media print{.turn,.move .turn,.open .eve,.loops .again,.sk-bar{display:none!important}.panel{opacity:1!important;translate:none!important}.fl,.stagebox{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;animation:none!important}}
 /* ===== end of THINGS APPEAR ===== */
 
 /* ---- one soft curve and three lengths for whatever answers a hand. main.js reads them too ---- */
@@ -424,7 +424,7 @@ footer .wrap{width:min(100% - 2.5rem,72rem);border-color:var(--hair)}footer a{co
 }
 .copy:active{filter:brightness(.9)}
 
-/* ===== EXAMPLE BOX DECORATION (copy this block as it is): the box is a window to the sea. Soft sky and veils of cloud
+/* ===== the box "Which one to use": it is a window to the sea. Soft sky and veils of cloud
    behind the heading, a low sun, far ridges and water along the foot, a faint light through the glass.
    Needs only the markup of .stagebox and --sun1, --sky3, --sea2, --glint, --ring, --rim, --shade. Drawn behind all words ===== */
 .stagebox{position:relative;isolation:isolate;--sea-h:clamp(11rem,25vw,21rem);
@@ -519,7 +519,6 @@ footer{overflow:clip}
 /* the links to the ZIP files stand on the dark box */
 .after,.look{text-wrap:balance}
 
-/* ===== NEON: start ===== */
 /* The 18 skills: five soft twilight constellations under the moon */
 .skills .head{position:relative;margin-bottom:1.5rem}
 
@@ -535,7 +534,7 @@ footer{overflow:clip}
 
 /* ringed-star legend badge */
 .skills .tag{display:inline-flex;align-items:center;gap:.42rem;font-size:.86rem;font-weight:600;line-height:1.35;background:rgb(156 48 80 / .44);border:1px solid rgb(255 188 158 / .48);color:#fff4ee;padding:.12rem .66rem .12rem .52rem;border-radius:99px;white-space:nowrap;vertical-align:middle}
-.skills .head .tag{margin-left:.26rem}
+
 .skills .tag::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:#ffc498;box-shadow:0 0 0 2.5px rgb(255 186 156 / .34);flex:none}
 
 /* soft, blended twilight veil for each group: radial mist fading to zero before every edge */
@@ -617,7 +616,6 @@ footer{overflow:clip}
   .skills .sk-pill[aria-pressed=true]{outline:3px solid}
   .skills .group::before{display:none}
 }
-/* ===== NEON: end ===== */
 
 /* the joined page: room for the moon under the box and for the evening sun under Levels; one line of words stands beside its sign */
 .move .try{padding-bottom:calc(var(--gap) + 5rem)}
@@ -626,7 +624,7 @@ footer{overflow:clip}
 /* words that slide in pass before the moon, not behind it */
 .skills>.wrap{position:relative;z-index:1}
 
-/* ===== BOAT (from version 2): path of light, sailing boat, birds low over the water; the box waits lower and fainter ===== */
+/* ===== the boat: path of light, sailing boat, birds low over the water; the box waits lower and fainter ===== */
 .gleam{position:absolute;left:50%;top:72%;width:min(34rem,80vw);height:26%;translate:-50% 0;fill:#ffb08c;filter:blur(1.4px);opacity:.45}
 .sail,.skim{position:absolute;pointer-events:none}
 .sail{left:74%;top:calc(87svh - .75rem);width:clamp(4.4rem,18vmin,12.5rem);translate:-50% -62%;transform-origin:50% 62%}
@@ -649,10 +647,8 @@ footer{overflow:clip}
 /* ===== end of BOAT ===== */
 /* a low phone window has no open water below the words */
 @media (max-width:40rem) and (max-height:49rem){.sail,.skim{display:none}}
-/* SUNS: start */
 .moon{width:clamp(6.5rem,11vw,10rem)}
 @media(max-width:40rem){.moon{width:5.75rem}}
-/* SUNS: end */
 
 /* ===== LEVEL GLOW: start. The chosen level is a small sky of its own, lit from the lower right, with a halo around it ===== */
 [data-level=thorough]{--gl:255 104 56;--b1:#8a1a30;--b2:#b93030;--b3:#f0703c;--b4:255 190 110;--word:#74102a}
@@ -742,7 +738,7 @@ footer{overflow:clip}
 .view{flex:none;display:block;overflow:hidden;height:8rem;margin-top:auto;-webkit-mask:linear-gradient(transparent,#000 27%);mask:linear-gradient(transparent,#000 27%)}
 .view{position:relative}.stagebox .wish .view svg{all:unset;display:block;position:absolute;inset:auto 0 0;width:100%;height:8.6rem}
 .day0{background:#f8dcd6}.day1{background:#fde4d0}.day2{background:#fff3d8}.day3{background:#fbdcae}
-.view{--far:#e2979d;--near:#cc7887;--ink2:#7b2b50}
+.view{--ink2:#7b2b50}
 /* the arrow says that a card can be pressed */
 .stagebox .wish .view .go{inset:auto .5rem .5rem auto;width:1rem;height:1rem;padding:.38rem;border-radius:50%;background:#fff;fill:none;stroke:#a01734;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 .15rem .5rem rgb(90 20 40/.22)}
 .wish:hover .go,.wish:focus-visible .go{background:#a01734!important;stroke:#fff!important}
@@ -799,7 +795,7 @@ h1,h2{font-weight:700}
 .get svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.get small{font-size:.8rem;opacity:.9}
 /* programs and their models */
 .logo{width:1.15em;height:1.15em;fill:currentColor;flex:none}.top .gh{gap:.4rem}
-.tools{list-style:none;margin:1.8rem auto 0;padding:0;display:grid;gap:.2rem;max-width:58rem}
+ul.tools{list-style:none;margin:1.8rem auto 0;padding:0;display:grid;gap:.2rem;max-width:58rem}
 .tools>li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1rem}
 .tools>li>a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;font-weight:650;text-decoration:none;color:var(--ink)}.tools>li>a:hover{color:var(--link);text-decoration:underline}.tools .logo{width:1.45rem;height:1.45rem;color:var(--link)}
 .tools details{display:contents}
@@ -810,14 +806,14 @@ h1,h2{font-weight:700}
 .p-claude{--b:#d97757;--t:#200c05}.p-openai,.p-opencode{--b:#0d0d0d}.p-orca{--b:#191919}
 .p-google{--b:#1a66d6;background:linear-gradient(90deg,#3186ff,#00b95c 34%,#fbbc04 67%,#fc413d) top/100% 4px no-repeat,var(--b)}.pop ul{list-style:none;margin:0;padding:0}.pop p{margin:0}
 @media (max-width:47.99rem){.tools>li+li{border-top:1px solid var(--hair)}.pop{margin:.1rem 0 .8rem 2rem;padding:.6rem 1rem;border-radius:var(--r);justify-self:start}.tools details{display:block;position:static}.tools details[open]{grid-column:1/-1;display:grid}.tools [open]>summary{justify-self:end;margin-top:-44px}}
-@media (min-width:48rem){.tools{grid-template-columns:repeat(5,auto);justify-content:space-between}.tools>li{display:flex;flex-direction:column;gap:0;text-align:center}.tools details{display:block;position:relative}
+@media (min-width:48rem){ul.tools{grid-template-columns:repeat(5,auto);justify-content:space-between}.tools>li{display:flex;flex-direction:column;gap:0;text-align:center}.tools details{display:block;position:relative}
   .pop{position:absolute;z-index:5;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:14rem;padding:.7rem 1.1rem;border-radius:var(--r);box-shadow:0 .8rem 2rem rgb(110 40 50/.2)}
   .tools>li:first-child .pop{left:0;translate:none}.tools>li:last-child .pop{left:auto;right:0;translate:none}
   .made .cols{grid-template-columns:1fr 1fr;max-width:58rem;margin-inline:auto}}
 .made h3{border-top:0;padding-top:0}
 @media (max-width:40rem){footer .wrap a,.made .others a{display:inline-flex;align-items:center;min-height:44px}}
 
-@media (max-width:39.99rem){.stagebox .wish .day1 svg:not(.go),.stagebox .wish .day2 svg:not(.go){width:8.6rem;height:5.375rem;translate:calc(-50% + .35rem) 0}.stagebox .wish .day2 svg:not(.go){width:8.2rem;height:5.125rem;translate:calc(-50% + 1rem) 0}}
+@media (max-width:39.99rem){.stagebox .wish .day1 svg:not(.go){width:8.2rem;height:5.125rem}.stagebox .wish .day2 svg:not(.go){width:7.8rem;height:4.875rem;translate:calc(-50% + .75rem) 0}}
 /* the traffic in the noon card: the streets wait while the avenue drives, then the other way round */
 .view .ea{animation:ea 16s ease-in-out infinite}.view .we{animation:we 16s ease-in-out infinite}
 .view .up{transform-origin:163.2px -50px;transform:scale(.81);animation:up 16s linear infinite}.view .u2{transform:scale(.735);animation-name:up2}.view .d1{transform:scale(.785);animation-name:dn}.view .d2{transform:scale(1);animation-name:dn2}
@@ -828,3 +824,5 @@ h1,h2{font-weight:700}
 @keyframes dn{0%{transform:scale(.6)}12%{transform:scale(.76)}22%{transform:scale(.89)}30%,100%{transform:scale(1.2)}}
 @keyframes dn2{0%,10%{transform:scale(.6)}22%{transform:scale(.76)}32%{transform:scale(.89)}40%,100%{transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.view .ea,.view .we,.view .up{animation:none}}
+.still .view :is(.ea,.we,.up){animation-play-state:paused}
+@media print{.tools details::details-content{content-visibility:visible;display:block}ul.tools{display:block}.tools .pop{position:static!important;translate:none!important;background:none;color:inherit;box-shadow:none}}

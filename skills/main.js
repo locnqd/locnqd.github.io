@@ -34,7 +34,7 @@ var ZIP='https://github.com/locnqd/skills/archive/refs/heads/';
 var APPS=[
 {name:'Claude app',say:'Open <b>Plugins</b> &rsaquo; <b>Add</b> &rsaquo; <b>Add marketplace</b>, and type <b>locnqd/skills</b>. Then open <b>locnqd-skills</b> in the list and choose <b>Add</b>. Or download the file and choose <b>Upload plugin</b>: that copy does not update itself',get:[['main','Download the skills']],a:'claude-app-or-web'},
 {name:'ChatGPT',say:'If you can upload a file under <b>Skills</b>, add the main file there. Otherwise add the file for chat apps under <b>Plugins</b>. Take only one of them',get:[['main','Main file, for Skills'],['apps','For chat apps, for Plugins']],a:'chatgpt'},
-{name:'Gemini',say:'Download and unpack the file. Then open <b>Customize</b> &rsaquo; <b>Skills</b> &rsaquo; <b>Create</b> &rsaquo; <b>Upload</b> and pick one skill at a time',get:[['apps','Download the skills']],a:'gemini-web-or-mac-app'}
+{name:'Gemini',say:'Download and unpack the file. Then open <b>Customize</b> &rsaquo; <b>Skills</b> &rsaquo; <b>Create</b> &rsaquo; <b>Upload</b> and add the skills that you want, one at a time. They lie in the folder <b>skills</b> of the file',get:[['apps','Download the skills']],a:'gemini-web-or-mac-app'}
 ];
 function pressed(list,i){[].forEach.call(list.children,function(b,k){b.setAttribute('aria-pressed',k===i)})}
 function steps(w,t){return '<a href="'+DOCS+'#'+w.a+'">'+t+'</a>'}
@@ -59,9 +59,12 @@ setWay(0,true);setApp(0,true);
 /* without this script the link leads to the guide */
 document.querySelector('[data-ways]').href='#install';
 
-/* ---------- the lists of models at the end: a click elsewhere or Escape closes them ---------- */
-document.addEventListener('click',function(e){document.querySelectorAll('.tools details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('.tools details[open]');if(d){d.open=false;d.firstElementChild.focus()}});
+/* ---------- the lists of models at the end: a click elsewhere, the keyboard going on or Escape closes them ---------- */
+var lists=document.querySelectorAll('ul.tools details'),before=[];
+addEventListener('beforeprint',function(){before=[].map.call(lists,function(d){var w=[d.open,d.getAttribute('name')];d.removeAttribute('name');d.open=true;return w})});
+addEventListener('afterprint',function(){before.forEach(function(w,i){lists[i].open=w[0];if(w[1])lists[i].setAttribute('name',w[1])});before=[]});
+['click','focusin'].forEach(function(n){document.addEventListener(n,function(e){document.querySelectorAll('ul.tools details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var d=document.querySelector('ul.tools details[open]');if(d){var inside=d.contains(document.activeElement);d.open=false;if(inside)d.firstElementChild.focus()}});
 
 /* ---------- copy ---------- */
 document.addEventListener('click',function(e){
@@ -249,7 +252,7 @@ draw(false);
 /* the first ones are yours at every level; "mine" says how many are yours. The rest lies with the advisor. */
 var THINGS=['What a booking costs','When customer data is erased','What people read afterwards','Until when they can cancel','How the page looks','Where bookings are stored','What stops double bookings','Which tests must pass','The stages and their order','Which agent does what'];
 var LEVELS=[
-{sun:1,n:'thorough',r:'the owner',s:'You decide what people see, pay and agree to.',mine:5,q:'Somebody has just booked. What should they read in that moment?',m:'Many questions, none of which needs special knowledge. If you name no level, the advisor asks which one you want. If you do not answer, it takes this one.',runs:['The technical part comes to you as a list that you can change.','Nothing starts before your yes.']},
+{sun:1,n:'thorough',r:'the owner',s:'You decide what people see, pay and agree to.',mine:5,q:'Somebody has just booked. What should they read in that moment?',m:'Many questions, none of which needs special knowledge. If you name no level, the advisor asks which one you want. If you do not answer, it takes this one.',runs:['The technical part comes to you as a list that you can change.','It is told to start nothing before your yes.']},
 {sun:2,n:'hardcore',r:'the engineer',s:'You decide the technical part too.',mine:8,q:'Two people book the same hour at once. A lock in the database, or a unique index?',m:'For programmers and other professionals, in the terms of the field. You can hand the technical part back at the first technical question.',runs:['It shows its usual choice, and recommends another way if that is better. You pick.','You pick who checks: a reviewer, a tester, or neither.']},
 {sun:3,n:'extreme',r:'the architect',s:'You plan it together, then it tries to break the plan.',mine:10,q:'The payment goes through, but the booking is not saved. What does our plan do now?',m:'As <code>hardcore</code>, and you plan the work together: the stages, what waits for what, who or which model does each, and where somebody checks.',runs:['Before you confirm, the advisor tries to break the plan, with a fresh agent when it can.','It shows what happened at the weak point, and whether the way out works.']}];
 var SUNS=['<path class="sunup" d="M13.94 24A9 9 0 0 1 30.06 24z"/>', '<path class="sunup" d="M13.01 24A9 9 0 1 1 30.99 24z"/>', '<path class="sunup" d="M14.88 24A9 9 0 1 1 29.12 24z"/>', '<circle class="sunring" cx="22" cy="12" r="10.5"/><circle class="sunup" cx="22" cy="12" r="6.5"/>'];
@@ -508,9 +511,7 @@ function land(a){
    "How to use" takes longer: the box stands up from its lean and is complete where it stands in the middle of the window.
    What is drawn runs after the hand with a short soft delay and then rests. Only translate, scale, transform and opacity;
    no layout reads while moving. */
-/* NEON: start */
 var SLIDE='.begin h2,.begin .row>h3,.begin .steps>li,.begin .undo,.begin .apps>div,.skills .head>*,.skills .sk-bar,.skills .group:not([hidden])>h3,.skills .group:not([hidden]) dl>div:not([hidden])';
-/* NEON: end */
 /* follows the hand from below: [selector, how far below it starts, how small, which part it belongs to] */
 var RISE=[['#stage .wish',56,.94,'box'],['.levels .head>*',44,.96,'head'],['#tabs>.tab',56,.94,'level'],['#level',56,.975,'level'],['.levels .small',32,1,'level'],
   ['.limits h2,.limits .plain,.limits .after',24,1,'words'],['.limits li,.why .two p',14,1,'words'],['.why .two>div',24,1,'words'],
@@ -661,7 +662,7 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)');
 var root=document.documentElement,line=document.querySelector('.again'),rp=line.querySelector('.rp');
 var met=0,hand=0,key=0,HOLD=500;  /* ms the catch holds at least */
 /* down: what is taking the page downwards just now, 'wheel', 'touch' or nothing */
-var down='',past=false,ride=0,finger=null,waiting=false,wheeled=0;
+var down='',past=false,ride=0,finger=null,wheeled=0,tail=false;
 function atEnd(){return scrollY+innerHeight>=root.scrollHeight-2}
 function open(){return root.classList.contains('open')}
 function touched(){hand=performance.now();arrive()}
@@ -676,7 +677,7 @@ function wait(){
   var now=performance.now(),t=now-met;rp.style.setProperty('--turn',Math.max(0,Math.min(1,t/HOLD)).toFixed(3));
   if(finger===null&&(t>2500||t>=HOLD&&now-Math.max(hand,live,wheeled)>200))root.classList.add('open');else requestAnimationFrame(wait);
 }
-function setBack(){root.classList.remove('open');met=0;past=false;waiting=false;rp.style.removeProperty('--turn')}
+function setBack(){root.classList.remove('open');met=0;past=false;rp.style.removeProperty('--turn')}
 function hold(e){if(e.cancelable&&!e.ctrlKey&&!(e.deltaY<0))e.preventDefault()}
 function keep(on){
   var f=on?addEventListener:removeEventListener;
@@ -689,7 +690,7 @@ function top0(){root.classList.add('arrive');scrollTo({top:0,behavior:'instant'}
 function stop(){if(!ride)return;cancelAnimationFrame(ride);ride=0;keep(false)}
 function start(){
   var from=scrollY,t0=0,at=from,long=500;
-  waiting=false;down='';keep(true);
+  down='';keep(true);
   ride=requestAnimationFrame(function step(now){
     t0=t0||now;
     /* somebody else moved the page, such as find in page */
@@ -711,7 +712,7 @@ function rest0(since){
 /* the help with scrolling has brought the page down to the sun: over to its top */
 function homing(){return root.classList.contains('homing')}
 addEventListener('catchstop',function(){arrive(true)});
-addEventListener('home',function(){if(ride||calm.matches)return;waiting=false;down='';keep(true);top0();rest0(performance.now())});
+addEventListener('home',function(){if(ride||calm.matches)return;down='';keep(true);top0();rest0(performance.now())});
 function over(){if(!open())return false;var r=line.getBoundingClientRect();return r.top+r.height/2<=innerHeight*.05}
 function scrolled(){
   if(ride||calm.matches)return;
@@ -721,9 +722,8 @@ function scrolled(){
   if(homing()){past=over();return}
   if(scrollY<=2&&(met||open())){setBack();return}
   var now=over(),crossed=now&&!past;past=now;
-  if(!now)waiting=false;
   /* a wheel or a trackpad speaks the whole way; silence means that something else is scrolling, such as the scroll bar */
-  if(crossed&&down){if(finger!=null)waiting=true;else{start();return}}
+  if(crossed&&down&&finger===null){start();return}
   arrive();
 }
 addEventListener('scroll',scrolled,{passive:true});
@@ -732,7 +732,7 @@ addEventListener('keydown',function(e){
   key=performance.now();other();
 },true);
 /* a link, a key or the scroll bar goes its own way: nothing of the last turn is left over */
-function other(){hand=0;down='';waiting=false;stop()}
+function other(){hand=0;down='';tail=wheeled>0&&performance.now()-wheeled<=200;stop()}
 addEventListener('mousedown',other,true);addEventListener('click',other,true);
 /* not for the bar of a phone browser that comes and goes */
 var wide=innerWidth,high=innerHeight;
@@ -743,6 +743,9 @@ addEventListener('wheel',function(e){
   /* sideways, or making the page larger: no way down, and the turn before it is over */
   if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){down='';return}
   if(!e.deltaY||calm.matches)return;
+  /* the run-out of a turn that a key, a link or the scroll bar has ended moves nothing any more */
+  if(tail&&e.deltaY>0&&performance.now()-wheeled<=200){wheeled=performance.now();return}
+  tail=false;
   wheeled=live=performance.now();down=e.deltaY>0?'wheel':'';
   /* turned on where the way home has already begun */
   if(!down)stop();else if(!ride&&!homing()){if(open()&&over())start();else touched()}
@@ -756,11 +759,11 @@ addEventListener('touchmove',function(e){
   var y=e.touches[0].clientY;if(many||y===last||calm.matches)return;
   live=performance.now();
   down=y<last?'touch':'';last=y;
-  if(!down){waiting=false;stop()}else if(!ride)touched();
+  if(!down)stop();else if(!ride)touched();
 },{passive:true});
 function lift(e){
   if(e.touches.length)return;finger=null;live=performance.now();
-  if(down&&open()&&over())start();waiting=false;
+  if(down&&open()&&over())start();
 }
 addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',function(){finger=null;other()},{passive:true});
 })();
@@ -914,7 +917,6 @@ if(window.ResizeObserver)new ResizeObserver(function(){stops=null;requestAnimati
 })();
 /* ===== HELP WITH SCROLLING: end ===== */
 
-/* ===== NEON: start ===== */
 /* The 18 skills: quiet filter bar and constellation starlight pairing */
 (function(){
 var sec=document.querySelector('.skills');if(!sec)return;
@@ -940,11 +942,12 @@ groups.forEach(function(g){
 
 /* quiet filter bar below the Skills heading (progressive enhancement) */
 var bar=document.createElement('div');
-bar.className='sk-bar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter the 18 skills');
+bar.className='sk-bar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter the skills');
+var every=document.querySelectorAll('.skills dl>div').length,byhand=document.querySelectorAll('.skills dl>div[data-manual]').length;
 var modes=[
-  {id:'all',label:'All',count:18,dot:''},
-  {id:'manual',label:'Only you start it',count:4,dot:'m'},
-  {id:'auto',label:'When they fit',count:14,dot:'a'}
+  {id:'all',label:'All',count:every,dot:''},
+  {id:'manual',label:'Start it yourself',count:byhand,dot:'m'},
+  {id:'auto',label:'When they fit',count:every-byhand,dot:'a'}
 ];
 var cur='all';
 function apply(mode,announce){
@@ -986,5 +989,4 @@ addEventListener('afterprint',function(){if(chosen&&chosen!==cur)apply(chosen,fa
 if(head)head.insertAdjacentElement('afterend',bar);
 dispatchEvent(new Event('resize'));
 })();
-/* ===== NEON: end ===== */
 })();
