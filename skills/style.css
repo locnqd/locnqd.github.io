@@ -1,0 +1,830 @@
+/* Every colour stands here once, as light-dark(by day, at night): the parts with color-scheme:dark take the second */
+@font-face{font-family:"Quicksand";src:url(fonts/quicksand.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  /* the sunset */
+  --sky3:light-dark(#cd4038,#8a2234);
+  --sun1:light-dark(#ff4628,#ff4428); --sun2:light-dark(#e42429,#d91f2b); --sun3:light-dark(#cc1c30,#b5162c);
+  --sea1:light-dark(#c23a3c,#80213a); --sea2:light-dark(#8c2344,#42122f); --sea3:light-dark(#5c1a42,#1c0c28); --glint:light-dark(#ffb98c,#ff9a72); --foam:#fff4e9;
+  --ring:light-dark(#ff8450,#ff6a48); --ember:light-dark(#ff7d52,#d8402f);
+  /* the page it melts into */
+  --p0:light-dark(#a8405c,#2a0e2a); --p1:light-dark(#ee8a70,#35102c); --p2:light-dark(#f9bf9d,#241030); --p3:light-dark(#fde2c8,#171330); --p4:light-dark(#fdf5ea,#100f20);
+  --ink:light-dark(#2a1430,#fbefec); --soft:light-dark(#614a60,#d2bcc6);
+  --glass:light-dark(rgb(255 246 238/.74),rgb(29 13 33/.66)); --rim:light-dark(rgb(255 255 255/.8),rgb(255 205 190/.22));
+  --card:light-dark(rgb(255 255 255/.66),rgb(255 255 255/.07)); --hover:light-dark(#fff,rgb(255 255 255/.14));
+  --edge:light-dark(rgb(122 32 62/.34),rgb(255 176 158/.34));--r-s:10px;--r:14px;--r-l:24px; --hair:light-dark(rgb(90 25 55/.2),rgb(255 220 210/.18));
+  --link:light-dark(#a01734,#ffa48f); --note:light-dark(#2f43b5,#b3beff); --voice:light-dark(#8a1740,#ffc3a6); --wrong:light-dark(#c42436,#ff7d6b);
+  --tint:light-dark(#ffd9bd,#5b2134); --sheet:light-dark(#fffdfb,#2a1a36); --code:light-dark(#2b1232,#0d0a18);
+  --go:linear-gradient(160deg,#d8352f,#a5143a); --shade:light-dark(rgb(80 15 45/.2),rgb(0 0 0/.45));
+  --sans:"Quicksand",ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Display","Segoe UI",Inter,Roboto,"Noto Sans",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--p4)}
+body{margin:0;position:relative;isolation:isolate;color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word;
+  background:linear-gradient(in oklab,var(--sea3) 0,var(--sea3) 94svh,var(--p0) 110svh,var(--p1) 124svh,var(--p2) 137svh,var(--p3) 168svh,var(--p4) 260svh)}
+/* thin technical grid, gone where the text is long */
+body::before{content:"";position:absolute;inset:0 0 auto;height:300svh;z-index:-1;background:radial-gradient(circle,var(--hair) 1px,transparent 1.4px) 50% 0/28px 28px;mask-image:linear-gradient(transparent 70svh,#000 100svh,transparent 145svh)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,pre{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:650;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2rem,1.3rem + 2.4vw,3.5rem);line-height:1.06;letter-spacing:-.035em}
+h2{font-size:clamp(1.8rem,1.35rem + 1.7vw,2.75rem)}
+h3{font-size:1.35rem} h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
+p{text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+code{font:.92em/1.5 var(--mono);overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--note);outline-offset:3px;border-radius:6px}
+section:focus,main:focus,.line:focus{outline:none}
+section{scroll-margin-top:1.5rem}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:9;background:var(--code);color:#fff;padding:.7rem 1.1rem;border-radius:8px}
+.skip:focus{top:1rem}
+.nb{white-space:nowrap}
+.small{font-size:.98rem;color:var(--soft)}
+.head{max-width:44rem;margin-inline:auto;text-align:center}.head h2+p{margin-top:.9rem}
+.glass{background:var(--glass);border:1px solid var(--rim);box-shadow:0 1px 0 var(--rim) inset,0 24px 60px -12px var(--shade);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35)}
+
+/* sunset: it has no lower edge, it fades into the page */
+.scene{position:absolute;inset:0 0 auto;height:max(100svh,38rem);z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.sea{display:block;width:100%;height:100%}
+
+
+.top{position:absolute;inset:.9rem 0 auto;display:flex;justify-content:center;z-index:2}
+.top nav{display:flex;align-items:center;gap:.15rem;padding:.2rem .35rem;border-radius:99px;background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
+.top a{color:var(--ink);font-weight:550;font-size:1rem;display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;text-decoration:none;border-radius:99px}
+.top a:hover{background:var(--card)}
+.wide{display:none!important}
+
+/* the words lie on the sun and the sea, without a ground of their own */
+.hero{min-height:max(100svh,38rem);padding:max(25.78svh,8.5rem) 1rem 3rem;display:flex;justify-content:center;align-items:flex-start}
+.panel{width:min(100%,56rem);border:1px solid transparent;padding:clamp(1.4rem,3.2svh,2.2rem) clamp(1.1rem,3vw,2.75rem) clamp(1rem,2svh,1.4rem);text-align:center;color:var(--foam);text-shadow:0 1px .6rem rgb(60 8 34/.5),0 0 1.6rem rgb(74 10 40/.55)}
+.panel h1{max-width:15.5em;margin-inline:auto}
+.panel .bar,.panel .ways{text-shadow:none}
+.lead{margin:.9rem auto 0;max-width:36rem;font-size:1.1rem;line-height:1.5}
+.install{margin-top:1.35rem}
+.bar{display:flex;align-items:stretch;background:var(--code);color:#fff;border:1px solid light-dark(transparent,rgb(255 200 185/.25));border-radius:var(--r);overflow:hidden;text-align:left}
+.install .bar{width:fit-content;max-width:100%;margin-inline:auto}
+.lines{flex:1;min-width:0;padding:.85rem 1.2rem;display:grid;gap:.3rem;align-content:center}
+.install .lines code{font-size:clamp(.95rem,.85rem + .35vw,1.12rem)}
+.copy{flex:none;min-width:5.6rem;min-height:3.1rem;border:0;background:var(--go);color:#fff;font-weight:650}
+.copy:hover,.button:hover{filter:brightness(1.12)}
+.bar :focus-visible{outline-color:#ffc79a;outline-offset:-5px}
+.bar.light{background:var(--card);color:var(--ink);border-color:var(--edge)}
+.bar.light .copy{background:none;color:var(--ink);border-left:1px solid var(--edge)}
+.waylist{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.way{flex:1 1 11rem;max-width:15rem;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:.55rem .85rem;line-height:1.35}
+.way:hover{background:var(--hover)}
+.way[aria-pressed=true]{background:var(--go);border-color:transparent;color:#fff}
+.waynote a{color:inherit}
+.panel .way{background:rgb(255 236 226/.1);border-color:rgb(255 200 180/.5)}.panel .way:hover{background:rgb(255 236 226/.2)}
+.panel .way[aria-pressed=true]{background:var(--go);border-color:transparent}
+.waynote{margin:1rem auto 0;max-width:40rem;font-size:1rem}
+
+/* ===== the box "Which one to use": start ===== */
+.stagebox{width:min(100% - 1.5rem,78rem);margin-inline:auto;border-radius:var(--r-l);overflow:clip}
+.inner{padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4.5vw,3.75rem) clamp(2rem,4vw,3.25rem)}
+.inner>h2{text-align:center}
+.firstq{text-align:center;font-size:1.15rem;font-weight:500;line-height:1.4;margin-top:-.4rem}
+.firstq:focus{outline:none}
+.wishes{display:grid;gap:1rem;margin-top:.8rem}
+.wish{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:end;text-align:left;background:linear-gradient(170deg,var(--hover),var(--card));border:1px solid var(--edge);border-radius:var(--r);padding:1.1rem 1.2rem;font-size:1.15rem;font-weight:600;line-height:1.35;box-shadow:0 8px 20px -10px var(--shade)}
+.wish:hover,.tab:not([aria-pressed=true]):hover,.reply:hover{background:var(--hover);border-color:var(--link)}
+.talkgrid{display:grid;gap:1.6rem;margin-top:.4rem}
+.talk{min-width:0}
+h3.line{font-size:clamp(1.25rem,1.08rem + .7vw,1.6rem);font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.line code{color:var(--voice)}
+.replies{display:grid;gap:.65rem;margin-top:1.2rem}
+.reply{background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:.7rem 1.1rem;min-height:52px;box-shadow:0 6px 16px -10px var(--shade);text-align:left;font-weight:600;line-height:1.35}
+.reply span{display:block;font-weight:400;font-size:1rem;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:1.1rem}
+.quiet{background:none;border:0;padding:0;min-height:44px;min-width:44px;color:var(--link);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sheet{align-self:start;background:var(--sheet);border:1px solid var(--hair);border-radius:var(--r-l);box-shadow:0 18px 40px -14px var(--shade);padding:1rem 1.3rem .7rem}
+.sheet h3{font-size:1.1rem}
+.said li{display:grid;grid-template-columns:1fr auto;column-gap:.8rem;align-items:center;padding:.45rem 0}
+.said li+li{border-top:1px solid var(--hair)}
+.said .topic{grid-column:1;font-size:.95rem;color:var(--soft)}
+.said .got{grid-column:1;font-weight:600;line-height:1.35;color:var(--voice)}
+.said .quiet{grid-column:2;grid-row:1/3}
+.reason{line-height:1.55;margin-top:.7rem;max-width:38rem}
+.end{margin-top:1.3rem;border-top:1px solid var(--hair);padding-top:1.1rem}
+.own{display:grid;gap:.35rem;font-weight:600;line-height:1.4}
+.own input{font:inherit;font-weight:400;color:var(--ink);background:var(--sheet);border:1px solid light-dark(rgb(122 32 62/.5),rgb(255 176 158/.5));border-radius:var(--r);min-height:48px;padding:.5rem .9rem;width:100%;max-width:36rem}
+.progs{display:grid;gap:.6rem;margin-top:1rem}
+.row-p{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.way.prog{flex:0 1 auto;max-width:none;min-height:44px;font-weight:600;text-align:center}
+.end .bar{margin:1rem 0 .7rem;max-width:38rem}.lines b{color:#ffb494}
+.notes p+p{margin-top:.4rem}.notes{max-width:38rem}
+.run{margin-top:1.1rem;max-width:38rem}.run a{font-weight:600}
+.talk>.also{margin-top:.6rem;max-width:38rem}
+.plainlist{margin:1.2rem auto 0;max-width:46rem}
+.plainlist li{display:grid;gap:.1rem;padding:.6rem 0;border-top:1px solid var(--hair)}
+.plainlist+p{max-width:46rem;margin:.6rem auto 0}
+@media (min-width:40rem){.wishes{grid-template-columns:1fr 1fr}.plainlist li{grid-template-columns:1fr 1fr;gap:1rem}}
+@media (min-width:62rem){
+  .wishes{grid-template-columns:repeat(4,1fr)}
+  .wish{grid-template-columns:1fr;align-content:space-between;min-height:10.5rem}
+  .talkgrid{grid-template-columns:minmax(17rem,1fr) minmax(0,1.75fr);gap:clamp(2.5rem,5vw,4.5rem)}
+  .talk{grid-area:1/2}
+  .sheet{grid-area:1/1;position:sticky;top:1.5rem}
+}
+/* narrow: what was said stands below the question, so it is kept short */
+@media (max-width:61.99rem){
+  .sheet{padding:.7rem 1rem .25rem}.sheet h3{font-size:1rem}
+  .said li{padding:.15rem 0}.said .got{grid-row:1/3;font-size:1rem}
+  .said .topic{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* ===== the box "Which one to use": end ===== */
+
+/* levels */
+.levels{padding:clamp(4rem,8vw,6.5rem) 0}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:2rem}
+.tab{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:.8rem 1rem;line-height:1.4;box-shadow:0 8px 20px -12px var(--shade)}
+.tab b{display:block;font:650 1.1rem/1.4 var(--mono)}
+.tab span{font-size:1rem;color:var(--soft)}
+.tab[aria-pressed=true]{background:var(--go);border-color:transparent;color:#fff}.tab[aria-pressed=true] span{color:#fff}
+.level{margin-top:.9rem;border:1px solid var(--rim);border-radius:var(--r-l);padding:clamp(1.2rem,3vw,2.25rem);display:grid;gap:1.8rem;background:linear-gradient(150deg,var(--tint),var(--card) 60%);box-shadow:0 24px 50px -24px var(--shade)}
+.level .q{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);font-weight:600;line-height:1.38;letter-spacing:-.015em;color:var(--voice);margin-top:.35rem}
+.level .means{margin-top:1rem}
+.level .bar{margin-top:1.3rem}
+.sides{display:grid;gap:1.2rem}
+.sides ul{display:grid;gap:.45rem;margin-top:.6rem}
+.sides li{line-height:1.4}
+.its p{margin-top:.6rem}
+.its>*+h4{margin-top:1.4rem}
+.its .runs li{background:none;border:0;border-left:3px solid light-dark(#e2603f,#ff8a66);border-radius:0;padding:.1rem 0 .1rem .8rem}
+.levels .wrap>.small{margin-top:1rem;text-align:center}
+
+/* all skills */
+.tag{display:inline-block;font-size:.92rem;font-weight:600;line-height:1.35;background:var(--tint);border:1px solid var(--edge);padding:.06rem .6rem;border-radius:99px;white-space:nowrap}
+.group{border-top:1px solid var(--edge);margin-top:2.5rem;padding-top:1.2rem}
+.group dl>div{padding:.9rem 0}
+.group dl>div+div{border-top:1px solid var(--hair)}
+.group dt{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font-size:1.12rem;font-weight:650}
+.group dt a{color:var(--ink);text-decoration-color:var(--edge)}
+.group dd{margin-top:.15rem;max-width:44em}
+
+/* night: the 18 skills. Inside it every colour takes its dark value */
+.skills{padding:clamp(14rem,18vw,16rem) 0 clamp(14.5rem,19vw,17rem);
+  background:linear-gradient(in oklab,transparent,light-dark(transparent,#120d22) 3.5rem,light-dark(transparent,#160c25) 6.5rem,light-dark(transparent,#170b26) 9.5rem,light-dark(transparent,#140a24) 12.5rem,light-dark(transparent,#0c0819) 24rem,light-dark(transparent,#0c0819) 65%,light-dark(transparent,#160c26) 80%,light-dark(transparent,#211030) calc(100% - 16rem),light-dark(transparent,#170b26) calc(100% - 11.5rem),light-dark(transparent,#28112e) calc(100% - 7.5rem),light-dark(transparent,#1c0f28) calc(100% - 3.5rem),transparent)}
+.skills>.wrap{color-scheme:dark;color:var(--ink)}
+.limits{padding:clamp(4rem,8vw,6.5rem) 0}
+.limits h2{text-align:center;max-width:16em;margin-inline:auto}
+.plain{font-size:clamp(1.25rem,1.05rem + .9vw,1.65rem);font-weight:500;line-height:1.42;letter-spacing:-.012em;color:var(--voice);margin:1.4rem auto 0;max-width:27em;text-align:center}
+.after{margin:.8rem auto 0;max-width:42rem;text-align:center}
+.two{display:grid;gap:2.5rem}
+.limits .two{margin-top:3rem}
+.limits li{position:relative;margin-top:.9rem;padding-left:1.4rem;max-width:34em}
+.limits li::before{content:"";position:absolute;left:0;top:.72em;width:.7rem;height:2px;border-radius:2px;background:var(--wrong)}
+
+.begin{padding:clamp(4.5rem,8vw,7rem) 0 clamp(5.5rem,8vw,7rem)}
+.begin h2{text-align:center}
+.row{border-top:1px solid var(--hair);margin-top:2.75rem;padding-top:1.4rem}
+.row>*+*{margin-top:1rem}
+.steps{counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 2rem 3.3rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-.35rem;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgb(242 126 88/.44),rgb(168 50 72/.3));border:1px solid rgb(255 190 156/.5);color:#fff0e6;font-weight:650}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:1.12rem;top:2.4rem;bottom:.8rem;border-left:1.5px solid var(--hair)}
+.steps h4+*{margin-top:.4rem}.steps .bar{margin:.7rem 0;width:fit-content;max-width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 var(--sans)}
+.button{margin-top:1.3rem;min-height:50px;padding:.6rem 1.5rem;background:var(--go);color:#fff;border:0;border-radius:var(--r);font-weight:650}
+
+.why{padding:3.5rem 0;background:linear-gradient(transparent,light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3)))}
+.why h2{font-size:1.45rem}.why p{margin-top:.6rem;max-width:34em}
+footer{padding:1.4rem 0 9rem;background:light-dark(rgb(255 190 155/.45),rgb(120 30 55/.3))}
+footer .wrap{border-top:1px solid var(--hair);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem 2.5rem;justify-content:space-between}
+
+/* decoration from Install down: the day goes on. Low suns, swell, a night with stars, a new morning */
+.begin,.levels,.skills,.limits,.why,footer{position:relative;isolation:isolate;overflow-x:clip}
+.begin{z-index:4}.levels{z-index:3}.skills{z-index:2}.limits,.why{z-index:1} /* words lie above the decoration of the next section */
+.deco{position:absolute;z-index:-1;pointer-events:none;display:block}
+.orb{width:clamp(20rem,44vw,40rem);aspect-ratio:1}
+.orb .disc{opacity:.85}
+.orb .body{fill:var(--ember);opacity:.17;filter:blur(12px)}.arc .body{opacity:.1}
+.arc{left:50%;translate:-50% 0;top:-5rem;width:min(150vw,62rem);-webkit-mask-image:linear-gradient(transparent 4%,#000 14%,#000 26%,transparent 42%);mask-image:linear-gradient(transparent 4%,#000 14%,#000 26%,transparent 42%)}.arc .disc{opacity:.45}
+.waves{left:0;width:100%;height:18rem}
+.w-up{top:-4rem;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.v1{fill:light-dark(#ffb48e,#7a2440);fill-opacity:.2}.v2{fill:light-dark(#ff9a78,#5b1d44);fill-opacity:.18}.v3{fill:light-dark(#f58a7a,#46195a);fill-opacity:.14}
+.stars{left:0;top:9rem;width:100%;height:36rem;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 60%,transparent)}
+.s2{top:42rem;scale:-1 1;opacity:.6}.s3{top:76rem;opacity:.6}
+.star{fill:#ffe9da}
+.moon{right:max(1rem,calc(50% - 36rem));top:9.5rem;width:clamp(7.5rem,14vw,13rem);aspect-ratio:1}
+.w-night{bottom:1rem;height:16rem;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.w-night .v1{fill:#7a2a5c;fill-opacity:.34}.w-night .v2{fill:#a63d63;fill-opacity:.26}.w-night .v3{fill:#d9657a;fill-opacity:.2}
+footer .dawn{left:0;bottom:0;width:100%;height:20rem}
+footer a{color:light-dark(#8a1230,#ffb09c)}.dawn .disc{fill:light-dark(#ff8a58,#d44234);opacity:.5;filter:blur(3px)}
+.chip{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-bottom:.8rem;border-radius:var(--r);color:#fff0e6;background:radial-gradient(circle at 30% 24%,rgb(242 126 88/.44),rgb(168 50 72/.3));border:1px solid rgb(255 190 156/.5);box-shadow:inset 0 1px 0 rgb(255 240 230/.24),0 10px 22px -12px rgb(10 4 22/.55)}
+.chip svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.up{width:3rem;height:1.9rem;margin-bottom:.35rem}.sunup{fill:light-dark(#f0532f,#ff6a45)}.sunring{fill:none;stroke:light-dark(#f0532f,#ff6a45);stroke-width:1.2;stroke-dasharray:2 3;opacity:.7}.sealine{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.tab[aria-pressed=true] .sunup{fill:#ffe6cf}.tab[aria-pressed=true] .sunring{stroke:#ffe6cf}
+.steps>li:not(:last-child)::after{border:0;width:2px;border-radius:2px;background:linear-gradient(#d8352f,light-dark(#f3b49a,#5b2134))}
+
+@media (max-width:40rem){.panel h1{text-shadow:0 0 .5rem rgb(74 8 36/.6),0 0 1.1rem rgb(74 10 40/.6)}:root{--ring:light-dark(#f0653c,#f56444)}.moon{top:5.5rem;right:.75rem;width:6.25rem}.stars{opacity:.55}.s2,.s3{opacity:.35}.bar{flex-direction:column}.install .bar{width:100%}.bar.light .copy{border-left:0;border-top:1px solid var(--edge)}.install .lines{text-align:center}.top a{padding:0 .8rem}.way{flex-basis:9rem}}
+@media (min-width:40rem){.wide{display:inline-flex!important}.sides{grid-template-columns:1fr 1fr}}
+@media (min-width:62rem){
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .level{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem}
+  .group{display:grid;grid-template-columns:18rem 1fr;gap:3rem}.group dl>div:first-child{padding-top:0}
+  .row{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:3rem}.row>*+*{margin-top:0}
+  .two{grid-template-columns:1fr 1fr;gap:4rem}
+
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){:root{--glass:light-dark(#fff3ea,#1f0f25);--card:light-dark(#fff,#2b1733)}.glass,.top nav{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (forced-colors:active){.tab[aria-pressed=true],.way[aria-pressed=true]{outline:3px solid}}
+
+/* the night by day: slower, through rose and mauve. It begins under the end of Levels and ends inside Limits */
+.skills::before,.limits::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+.skills::before{inset:-8rem 0 0;background:linear-gradient(in oklab,transparent,light-dark(#fdebdc,transparent) 4rem,light-dark(#f9d3bb,transparent) 8rem,light-dark(#f0ae99,transparent) 11rem,light-dark(#d67f85,transparent) 14rem,light-dark(#a85776,transparent) 17rem,light-dark(#74396a,transparent) 20rem,light-dark(#4d2a5e,transparent) 23rem,light-dark(#35214f,transparent) 30rem,light-dark(#2e1d49,transparent) 38rem,light-dark(#2e1d49,transparent) 66%,light-dark(#392251,transparent) 72%,light-dark(#48295c,transparent) 79%,light-dark(#5a3166,transparent) 85%,light-dark(#6c396d,transparent) calc(100% - 17rem),light-dark(#824573,transparent) calc(100% - 14rem),light-dark(#a05a7a,transparent) calc(100% - 11rem),light-dark(#c27480,transparent) calc(100% - 8rem),light-dark(#df958c,transparent) calc(100% - 5rem),light-dark(#f2b7a2,transparent) calc(100% - 2.5rem),light-dark(#f9d3bb,transparent))}
+.limits::before{inset:0 0 auto;height:10rem;background:linear-gradient(in oklab,light-dark(#f9d3bb,transparent),light-dark(#fce8d8,transparent) 4rem,transparent)}
+.w-night .v1{fill:light-dark(#8f4a78,#7a2a5c)}.w-night .v2{fill:light-dark(#bd6a86,#a63d63)}.w-night .v3{fill:light-dark(#e59a98,#d9657a)}
+
+
+/* ---- levels: ten boxes that change sides ---- */
+.tab span.who{color:var(--ink);font-weight:650;margin-top:.15rem}.tab span.who::before{content:"You are "}
+[data-level=normal]{--lv:light-dark(#b4501c,#b4501c);--lv2:light-dark(#8f3a1c,#8f3a1c);--tint:light-dark(#ffe3bd,rgb(143 74 30/.5))}
+[data-level=thorough]{--lv:light-dark(#d03a2c,#d2402f);--lv2:light-dark(#a51d34,#a51d34);--tint:light-dark(#ffd6c0,rgb(150 44 44/.5))}
+[data-level=hardcore]{--lv:light-dark(#a81d50,#b3265a);--lv2:light-dark(#7a1546,#7a1546);--tint:light-dark(#fbcdd5,rgb(132 28 76/.55))}
+[data-level=extreme]{--lv:light-dark(#842055,#8f2a60);--lv2:light-dark(#54143f,#5c1a48);--tint:light-dark(#f2ced6,rgb(110 30 84/.58))}
+.tab[aria-pressed=true]{background:linear-gradient(150deg,var(--lv),var(--lv2));border-color:transparent}.tab[aria-pressed=true] span.who{color:#fff}
+.level{background:linear-gradient(150deg,var(--tint),var(--card) 62%)}
+.level .how{margin-top:1.5rem}
+.level .runs{display:grid;gap:.5rem;margin-top:.6rem}.level .runs li{border-left:2px solid var(--lv);padding:.05rem 0 .05rem .8rem;line-height:1.45}
+.sides>div{border-radius:var(--r);padding:.9rem .8rem 1rem}
+.mine{background:var(--tint)}.its{background:var(--card)}
+.sides h4{display:flex;justify-content:space-between;align-items:center;gap:.6rem;line-height:1.3;min-height:2.6em}
+.sides .n{flex:none;min-width:1.9em;height:1.9em;padding:0 .4em;border-radius:1em;display:grid;place-items:center;font:700 1rem/1 var(--mono);background:var(--card)}
+.mine .n{background:var(--lv);color:#fff}
+/* lines of a list, not boxes: nothing here can be clicked. A small star before each, filled where the choice is yours */
+.sides ul{gap:.3rem}
+.sides li{position:relative;padding:.4rem .45rem .4rem 1.45rem;border:1px solid transparent;border-radius:var(--r-s)}
+.sides li::before{content:"";position:absolute;left:.55rem;top:calc(.4rem + .7em - 3px);width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--lv)}
+.mine li{background:light-dark(rgb(255 250 245/.72),rgb(58 28 64/.8));font-weight:600}.mine li::before{background:var(--lv)}
+.its li{background:light-dark(rgb(255 255 255/.5),rgb(36 26 51/.7))}
+.its ul:empty{display:none}.its .none{display:none;margin:.6rem 0 0}.its.empty .none{display:block}
+@media (max-width:61.99rem){.level .sides{order:-1}}
+@media (min-width:40rem){.sides{gap:.8rem}}
+@media (min-width:62rem){.level{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:2.2rem}}
+
+.tabs[data-n="3"]{grid-template-columns:1fr}
+@media (min-width:40rem){.tabs[data-n="3"]{grid-template-columns:repeat(3,1fr)}}
+
+/* stars are faint where words stand */
+.stars{mask-image:linear-gradient(transparent,#000 22%,#000 60%,transparent),linear-gradient(90deg,#000 14%,rgb(0 0 0/.3) 26%,rgb(0 0 0/.3) 74%,#000 86%);mask-composite:intersect}
+
+/* the day behind Levels and Limits: very light, soft, strictly in the outer margins, never on words */
+.day{left:0;top:0;width:50%;height:100%;--day:light-dark(#b8486a,transparent);opacity:.42;mask-image:linear-gradient(transparent,#000 7rem,#000 calc(100% - 7rem),transparent),linear-gradient(90deg,#000 max(0px,calc(50vw - 41rem)),transparent max(0px,calc(50vw - 37rem)));mask-composite:intersect}
+.day.r{left:auto;right:0;scale:-1 1}
+.day .ln{fill:none;stroke:var(--day);stroke-width:.75;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.55}.day .dot{fill:var(--day);stroke:none}.day .bird-sil{fill:var(--day);stroke:none}
+/* in the dark the same grounds hold stars and a few falling ones */
+.day .nt{fill:light-dark(transparent,#ffe9da)}
+
+.fall{width:6.2rem;height:auto}.fall path{fill:none;stroke:url(#fall);stroke-width:1.3;stroke-linecap:round}.fall circle{fill:light-dark(transparent,#ffe9da)}
+.fa{stop-color:light-dark(transparent,rgb(255 210 184/0))}.fb{stop-color:light-dark(transparent,rgb(255 233 218/.62))}
+@media (max-width:86rem){.levels>.day,.limits>.day,.fly{display:none}}
+@media (max-width:80rem){.begin>.fall{display:none}}
+@media (max-width:40rem){.fall{width:4.5rem}}
+/* the signs of the skills stand out from the turning night */
+.skills .chip{box-shadow:0 0 0 1px rgb(255 225 210/.3)}
+/* white birds over the sea */
+.birds{left:0;top:0;height:25svh;min-height:12rem;fill:var(--foam);filter:drop-shadow(0 2px 6px rgb(90 10 45/.35))}
+@media (max-width:40rem){.birds{top:3.25rem}}
+
+/* ===== one day: sunset, night (Install), day (Levels), night (18 skills), day (Limits), sunset ===== */
+:root{color-scheme:light;--end:#f6bd9f;--hor:light-dark(#cf4a48,#661a30);--nt:light-dark(#2e1d49,#0c0819)}
+body{background:var(--sea3)}body::before{content:none}
+/* the sunset stands still behind the whole page; the first and the last screen are windows to it */
+.scene{position:fixed;inset:0 0 auto;height:100lvh;min-height:38rem;z-index:-2;-webkit-mask-image:none;mask-image:none}
+.birds{z-index:auto}
+.sea,.sunwrap,.fallen{position:absolute;inset:0;width:100%;height:100%}
+.dusk{fill:light-dark(transparent,#83406c);mix-blend-mode:multiply}.dust{fill:light-dark(#d4413c,#c8404a)}
+.fallen{background:linear-gradient(#2a1446,#4a1a48 45%,#2a0f36);opacity:0}
+.hero,.top{z-index:5}.hero{position:relative}.top{z-index:6}
+.try{position:relative;isolation:isolate;z-index:4;padding-bottom:5rem;--glass:light-dark(rgb(255 243 234/.94),rgb(29 13 33/.72))}
+.try::before{content:"";position:absolute;inset:-15rem 0 0;z-index:-1;pointer-events:none;background:linear-gradient(in oklab,transparent,light-dark(#541a45,#1a0b26) 15rem,light-dark(#432049,#130a20) 60%,var(--nt))}
+.begin{padding-bottom:16rem}.day{max-width:45rem}
+.begin{--turn-at:34rem}
+.look{max-width:44rem;margin:1rem auto 0;text-align:center}
+.begin::before{content:"";position:absolute;inset:-1px 0 0;z-index:-2;pointer-events:none;background:
+  linear-gradient(in oklab,var(--nt),#392251 11%,#48295c 22%,#5d3468 34%,#7a4272 46%,#9c587a 58%,#bf7480 69%,#dc9389 79%,#efb09b 88%,#f9d3bb) 0 100%/100% var(--turn-at) no-repeat,var(--nt)}
+.begin>.day{mask-image:linear-gradient(transparent,#000 7rem,#000 calc(100% - var(--turn-at)),transparent calc(100% - var(--turn-at)*.45)),linear-gradient(90deg,#000 8rem,rgb(0 0 0/.2) 13rem)}
+.begin>.wrap,.begin>.day,.begin>.fall,.begin>.tw{color-scheme:dark}.begin>.wrap{color:var(--ink)}.begin>.day{opacity:.82}
+.begin>.fall path,.skills>.fall path{stroke:url(#fall2)}
+.land{position:relative;z-index:3;isolation:isolate;background:var(--p4)}
+.levels::before{content:"";position:absolute;inset:0 0 auto;height:14rem;z-index:-2;pointer-events:none;background:linear-gradient(in oklab,light-dark(#f9d3bb,transparent),light-dark(#fce8d8,transparent) 6rem,transparent)}
+.w-up{-webkit-mask-image:linear-gradient(transparent 20%,#000 42%,transparent);mask-image:linear-gradient(transparent 20%,#000 42%,transparent)}
+.levels::after{content:"";position:absolute;inset:auto 0 0;height:min(62%,46rem);z-index:-2;pointer-events:none;background:linear-gradient(in oklab,transparent,#fdeadb 22%,#fbdcc8 46%,#f8cdb4 70%,#f5bda2)}
+.skills::before{background:linear-gradient(in oklab,transparent,#f3b49c 5rem,#f5bda2 8rem,#e79c8e 10.5rem,#da8a89 12rem,#cd7c84 14rem,#a85776 17rem,#74396a 20rem,#4d2a5e 23rem,#35214f 30rem,#2e1d49 38rem,#2e1d49 62%,#392251 69%,#48295c 76%,#5a3166 83%,#6c396d calc(100% - 17rem),#8a4a75 calc(100% - 13.5rem),#a95f7b calc(100% - 10.5rem),#c97c82 calc(100% - 7.5rem),#e39d90 calc(100% - 4.5rem),#f3bda6 calc(100% - 2rem),#f9d3bb)}
+.close{position:relative;isolation:isolate}.close::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(in oklab,transparent,#fdeadb 24%,#fbdac5 50%,#f8ccb2 76%,var(--end))}
+.why{background:none;padding-bottom:2.5rem}
+/* the last screen: the sunset again, empty but for a few words on the sea */
+/* the page ends under Why. Who scrolls on is taken over the last strip of evening to the sunset, and that is the first screen */
+footer{position:relative;z-index:1;background:none;padding:0 0 2.2rem;color:var(--ink)}
+footer .wrap{width:min(100% - 2.5rem,72rem);border-color:var(--hair)}footer a{color:#8a1230}
+.land{box-shadow:0 2px 0 var(--end)}
+/* the way down to the sunset opens only after the catch; then the visitor scrolls on by hand */
+.eve{display:none;position:relative;z-index:3;pointer-events:none;height:calc(34rem + 100lvh);background:linear-gradient(in oklab,var(--end),#f0a88c 22%,rgb(240 150 126/.86) 48%,rgb(238 130 104/.4) 77%,transparent) 0 0/100% 34rem no-repeat}
+.open .eve{display:block}
+.again{display:none;align-items:center;justify-content:center;gap:.7rem;margin:1.6rem auto 0;font-weight:600}
+.again svg{width:1.9rem;height:1.9rem;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.again circle{rotate:-90deg;transform-origin:50% 50%}.again .rt{stroke:rgb(110 20 50/.18)}.again .ra{stroke:#a3173a}.again .rp{stroke:#a3173a;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--turn,0))}
+.loops .again{display:flex}@media (max-width:40rem){.again{font-size:.95rem;gap:.5rem}.again svg{width:1.6rem;height:1.6rem}}
+
+/* ===== movement: only for those who have not asked for less of it ===== */
+.tw{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:light-dark(transparent,#ffe9da);opacity:.5;pointer-events:none}
+.skills>.tw,.skills>.fall{color-scheme:dark}
+.fly{width:2.1rem;height:auto;overflow:visible;fill:none;stroke:light-dark(#b8486a,transparent);stroke-width:.75;stroke-linecap:round;stroke-linejoin:round;opacity:0}.fly .dot{fill:light-dark(#b8486a,transparent);stroke:none}
+.go{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .sunlay{animation:sundown 1.7s cubic-bezier(.22,.7,.2,1) both}
+  @keyframes sundown{from{translate:0 -17%;opacity:.55}}
+  .bd{animation:glide var(--t,13s) ease-in-out var(--w,0s) infinite alternate}.fp{animation:flap var(--f,5s) ease-in-out var(--w,0s) infinite}
+  @keyframes glide{from{translate:-14px 5px}to{translate:18px -8px}}
+  @keyframes flap{0%,64%,100%{scale:1 1}70%{scale:1 .45}76%{scale:1 1.1}82%{scale:1 .5}88%{scale:1 1.05}}
+  .tw{animation:twinkle var(--t,4s) ease-in-out var(--w,0s) infinite alternate}
+  @keyframes twinkle{from{opacity:.12;scale:.7}to{opacity:.95;scale:1.15}}
+  .go{animation:shoot var(--t,15s) linear var(--w,0s) infinite}
+  @keyframes shoot{0%{opacity:0;translate:7rem -2.4rem}1.2%{opacity:1}4.5%{opacity:.9}6.5%,100%{opacity:0;translate:-9rem 3.1rem}}
+  .fly{animation:drift var(--t,46s) linear var(--w,0s) infinite}
+  @keyframes drift{0%{opacity:0;translate:0 0;rotate:16deg}8%{opacity:.5}50%{rotate:34deg}88%{opacity:.45}100%{opacity:0;translate:7rem -34rem;rotate:12deg}}
+  .still .tw,.still .go,.still .fly,.still .bd,.still .fp,.still .sail-go,.still .sail-go svg,.still .skim svg,.still .gleam rect,.still .stagebox::after,.still .tab::after,.tab.still::after,.still .skyart *{animation-play-state:paused!important}
+  .arrive .panel,.arrive .top,.arrive .stagebox{animation:arrive .8s ease-out both}
+  @keyframes arrive{from{opacity:0}}
+}
+@media (max-width:84rem){.tw{display:none}} /* no room beside the words */
+@media print{.scene{position:absolute}}
+@media (max-width:80rem){.begin>.day{opacity:.42;mask-image:linear-gradient(transparent,#000 3rem,rgb(0 0 0/.22) 8rem,rgb(0 0 0/.22) calc(100% - var(--turn-at)),transparent calc(100% - var(--turn-at)*.45))}}
+
+/* ---- scenes between day and night. main.js draws them and sets .move, so without it the page stands as before ---- */
+.turn,.shore{display:none}
+.move{--gap:clamp(9rem,24svh,16rem)}
+.move .turn{display:block;position:absolute;inset:auto 0 0;height:calc(var(--gap) + 9rem);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 calc(100% - 4.5rem),transparent);mask-image:linear-gradient(transparent,#000 24%,#000 calc(100% - 4.5rem),transparent)}
+.ly{position:absolute;left:-8%;width:116%}
+.ly svg{display:block;width:100%;height:100%}
+.ly-sun svg,.ly-moon svg,.ly-cl svg,.ly-birds svg{height:auto}
+.ly-far,.ly-mid,.ly-front,.ly-sea{left:calc(50% - max(59%,30rem));width:max(118%,60rem)}
+/* the two flocks of the first screen, each growing about its own middle */
+.move .flockside{transform-origin:15% 52%;will-change:transform,opacity}
+.move .flockside+.flockside{transform-origin:83% 42%}
+.move .try{overflow-x:clip;padding-bottom:calc(var(--gap) + 1rem)}
+.move .begin{padding-bottom:calc(10rem + var(--gap))}
+.move .levels{padding-bottom:calc(2rem + var(--gap))}
+.move .skills{padding-bottom:calc(8rem + var(--gap))}
+@media (max-width:40rem){.levels,.limits{padding-top:2.75rem}.begin{padding-top:3rem}.move .levels,.move .why{padding-bottom:calc(1rem + var(--gap))}.move .begin{padding-bottom:calc(9rem + var(--gap))}.why{padding-top:2rem}}
+.move .limits{padding-bottom:1.5rem}
+.move .why{padding-bottom:calc(2rem + var(--gap))}
+.move .turn-try{height:calc(var(--gap) + 6rem);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(transparent,#000 16%,#000 calc(100% - 3rem),transparent)}
+.move .turn-begin{height:calc(var(--gap) + 11rem)}
+.move .turn-skills{height:calc(var(--gap) + 8rem)}
+.move .w-night,.move .w-up,.move .arc{display:none}
+.move .turn-eve{inset:0 0 auto;height:32rem;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent)}
+.move .shore{display:block;position:absolute;inset:0;pointer-events:none}
+.shore>div{position:absolute;inset:0;opacity:0}.shore svg{display:block;width:100%;height:100%}
+.shore>div:nth-child(n+3){inset:auto;width:clamp(12rem,30vw,28rem)}.shore>div:nth-child(n+3) svg{height:auto}
+.shore>div:nth-child(3){left:62%;top:22%}.shore>div:nth-child(4){left:6%;top:31%}
+/* the first screen does not fade away from under the keyboard, nor in a very low window */
+.panel:has(:focus-visible),.panel:has(:target){opacity:1!important}
+@media (max-height:31rem){.panel{opacity:1!important}}
+.fl:focus-visible,.fl:has(:focus-visible){opacity:1!important;translate:none!important;rotate:none!important;scale:none!important}
+@media (max-width:40rem){.move{--gap:clamp(6rem,14svh,8.5rem)}.move .turn-try .ly-cl:nth-of-type(4){display:none}}
+.move .turn-why{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 62%,transparent)}
+/* the scenery ends below the last words of its part */
+.move .turn-levels,.move .turn-why{height:calc(var(--gap) + 2.5rem)}
+/* the first screen: less water under the words, so that the Example box waits in the last quarter. With the list of ways open the sea is whole again */
+.move .hero{min-height:75svh;padding-bottom:.9rem}
+.move .try::before{inset:0;background:linear-gradient(in oklab,transparent,rgb(84 26 69/.55) 14rem,#432049 60%,var(--nt))}
+.move .stagebox{transform-origin:50% 0}
+.move .inner{padding-top:clamp(1rem,2.4vw,2rem)}
+.move .stagebox:has(:focus-visible){opacity:1!important;transform:none!important}
+
+/* ===== THINGS APPEAR (main.js has the block of the same name): the line through "guesses the rest" draws itself once after
+   loading, then the better words come; and on paper nothing waits ===== */
+@media screen and (prefers-reduced-motion:no-preference){
+  .move .guess{animation:faded .35s ease .65s both}
+  .move .guess svg{animation:strike .45s .5s cubic-bezier(.25,.8,.25,1) both}
+  .move .better{display:inline-block;animation:better .45s ease-out .95s both}
+  @keyframes faded{from{color:#fff}}
+  @keyframes better{from{opacity:0;transform:translateY(3px)}}
+  @keyframes strike{from{clip-path:inset(-60% 100% -60% -6%)}to{clip-path:inset(-60% -6% -60% -6%)}}
+}
+/* only while it moves */
+.move .mv{will-change:translate,scale,transform,opacity}
+@media print{.turn,.move .turn,.open .eve,.loops .again,.sk-bar,.levels .live{display:none!important}.panel{opacity:1!important;translate:none!important}.fl,.stagebox{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;animation:none!important}}
+/* ===== end of THINGS APPEAR ===== */
+
+/* ---- one soft curve and three lengths for whatever answers a hand. main.js reads them too ---- */
+:root{--ease:cubic-bezier(.35,.05,.25,1);--t1:180ms;--t2:300ms;--t3:450ms}
+.growing{overflow:clip;overflow-clip-margin:24px}
+.level{align-content:start}
+@media (prefers-reduced-motion:no-preference){
+  a,.wish,.tab,.reply,.way,.quiet,.copy,.button{transition:background-color var(--t1) var(--ease),border-color var(--t1) var(--ease),color var(--t1) var(--ease),filter var(--t1) var(--ease),box-shadow var(--t1) var(--ease),outline-offset var(--t1) var(--ease),transform var(--t1) var(--ease)}
+  .wish:active,.tab:active,.reply:active,.way:active,.button:active{transform:scale(.98)}
+}
+.copy:active{filter:brightness(.9)}
+
+/* ===== EXAMPLE BOX DECORATION (copy this block as it is): the box is a window to the sea. Soft sky and veils of cloud
+   behind the heading, a low sun, far ridges and water along the foot, a faint light through the glass.
+   Needs only the markup of .stagebox and --sun1, --sky3, --sea2, --glint, --ring, --rim, --shade. Drawn behind all words ===== */
+.stagebox{position:relative;isolation:isolate;--sea-h:clamp(11rem,25vw,21rem);
+  background-image:
+    linear-gradient(112deg,transparent 2%,color-mix(in srgb,var(--rim) 30%,transparent) 12%,transparent 22%,color-mix(in srgb,var(--rim) 20%,transparent) 26%,transparent 34%),
+    radial-gradient(46rem 11rem at 50% 0,color-mix(in srgb,var(--glint) 38%,transparent),transparent),
+    linear-gradient(color-mix(in srgb,var(--sky3) 7%,transparent),color-mix(in srgb,var(--glint) 13%,transparent) 5rem,transparent 13rem);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px color-mix(in srgb,var(--glint) 34%,transparent),
+    inset 0 22px 30px -24px var(--rim),0 24px 60px -12px var(--shade)}
+.stagebox::before,.stagebox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(var(--sea-h),68%);z-index:-1;pointer-events:none}
+/* with the four cards the water stands lower, clear of their words */
+.stagebox:has(.wishes)::before,.stagebox:has(.wishes)::after{height:min(var(--sea-h),54%)}
+/* among the cards no sun stands above the water, so nothing is mirrored in it: no disc, no glow, no red path */
+.stagebox:has(.wishes){--disc:transparent;--halo:transparent;--shine:transparent;--path:var(--sea2)}
+.stagebox:has(.wishes){--fade:linear-gradient(90deg,#000 6%,transparent 12%,transparent 28%,#000 36%,rgb(0 0 0/.22) 44%,rgb(0 0 0/.22) 90%,#000)}
+/* in the talk the words keep above the horizon and the water has the foot of the box to itself */
+.stagebox:not(:has(.wishes)) .inner{padding-bottom:8.5rem}
+.stagebox:not(:has(.wishes))::before,.stagebox:not(:has(.wishes))::after{height:10rem}
+/* narrow: words run the full width, so the sun goes to the right, past the short links */
+@media (max-width:61.99rem){.stagebox{--sea-h:17rem}.stagebox::before,.stagebox::after{scale:-1 1}}
+/* the water, the sky's glow on it, and the sun half gone into the horizon (a third of the way down) */
+.stagebox::before{background:
+    radial-gradient(circle at 20% 100%,var(--disc,color-mix(in srgb,var(--sun1) 62%,transparent)) 0 1.7rem,var(--halo,color-mix(in srgb,var(--ring) 30%,transparent)) 2rem,transparent 3.3rem) top/100% 33.4% no-repeat,
+    radial-gradient(24rem 34% at 20% 33.4%,var(--shine,color-mix(in srgb,var(--glint) 62%,transparent)),transparent),
+    linear-gradient(transparent 10%,color-mix(in srgb,var(--glint) 24%,transparent) 33.2%,color-mix(in srgb,var(--sea2) 15%,transparent) 33.8%,color-mix(in srgb,var(--sky3) 8%,transparent) 62%,color-mix(in srgb,var(--sea2) 14%,transparent))}
+/* far ridges and short strokes of water, warm under the sun; faint where words stand over them */
+.stagebox::after{left:-1.5%;right:-1.5%;opacity:.4;
+  background:radial-gradient(13% 85% at 20.5% 38%,var(--path,var(--sun1)) 30%,transparent),var(--sea2);
+  --wet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3CradialGradient id='g'%3E%3Cstop offset='.35'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath d='M560 100C640 96 690 76 750 82S850 98 900 96 1010 62 1080 68 1160 90 1200 86V100Z' opacity='.34'/%3E%3Cpath d='M860 100C930 97 960 84 1020 88S1130 74 1200 70V100Z' opacity='.3'/%3E%3Cpath d='M0 88C40 86 70 94 130 100H0Z' opacity='.3'/%3E%3Cellipse cx='600' cy='100.5' rx='620' ry='1.3' fill='url(%23g)' opacity='0.55'/%3E%3Cellipse cx='78' cy='124.8' rx='18' ry='1.3' fill='url(%23g)' opacity='0.62'/%3E%3Cellipse cx='1019' cy='129.8' rx='21' ry='1.4' fill='url(%23g)' opacity='0.35'/%3E%3Cellipse cx='1108' cy='138.7' rx='26' ry='1.5' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='1173' cy='108.3' rx='18' ry='1.1' fill='url(%23g)' opacity='0.65'/%3E%3Cellipse cx='75' cy='139.8' rx='28' ry='1.5' fill='url(%23g)' opacity='0.38'/%3E%3Cellipse cx='1149' cy='140.6' rx='25' ry='1.5' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='364' cy='113.7' rx='18' ry='1.2' fill='url(%23g)' opacity='0.63'/%3E%3Cellipse cx='401' cy='105.1' rx='15' ry='1.1' fill='url(%23g)' opacity='0.62'/%3E%3Cellipse cx='908' cy='221.6' rx='49' ry='2.5' fill='url(%23g)' opacity='0.45'/%3E%3Cellipse cx='147' cy='114.8' rx='19' ry='1.2' fill='url(%23g)' opacity='0.62'/%3E%3Cellipse cx='569' cy='253.9' rx='72' ry='2.8' fill='url(%23g)' opacity='0.34'/%3E%3Cellipse cx='680' cy='154.8' rx='25' ry='1.7' fill='url(%23g)' opacity='0.59'/%3E%3Cellipse cx='1122' cy='108.3' rx='17' ry='1.1' fill='url(%23g)' opacity='0.83'/%3E%3Cellipse cx='1197' cy='126.9' rx='23' ry='1.3' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='532' cy='105.5' rx='15' ry='1.1' fill='url(%23g)' opacity='0.70'/%3E%3Cellipse cx='1163' cy='108.9' rx='18' ry='1.1' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='690' cy='121.7' rx='17' ry='1.3' fill='url(%23g)' opacity='0.58'/%3E%3Cellipse cx='100' cy='110.1' rx='16' ry='1.1' fill='url(%23g)' opacity='0.47'/%3E%3Cellipse cx='996' cy='210.0' rx='34' ry='2.3' fill='url(%23g)' opacity='0.57'/%3E%3Cellipse cx='861' cy='166.7' rx='45' ry='1.8' fill='url(%23g)' opacity='0.47'/%3E%3Cellipse cx='759' cy='138.9' rx='33' ry='1.5' fill='url(%23g)' opacity='0.39'/%3E%3Cellipse cx='457' cy='111.3' rx='15' ry='1.1' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='278' cy='112.0' rx='17' ry='1.1' fill='url(%23g)' opacity='0.52'/%3E%3Cellipse cx='1035' cy='170.7' rx='49' ry='1.8' fill='url(%23g)' opacity='0.69'/%3E%3Cellipse cx='1125' cy='210.7' rx='47' ry='2.3' fill='url(%23g)' opacity='0.54'/%3E%3Cellipse cx='107' cy='109.8' rx='16' ry='1.1' fill='url(%23g)' opacity='0.89'/%3E%3Cellipse cx='1210' cy='141.5' rx='21' ry='1.5' fill='url(%23g)' opacity='0.30'/%3E%3Cellipse cx='724' cy='109.0' rx='17' ry='1.1' fill='url(%23g)' opacity='0.34'/%3E%3Cellipse cx='496' cy='114.5' rx='21' ry='1.2' fill='url(%23g)' opacity='0.66'/%3E%3Cellipse cx='979' cy='147.4' rx='38' ry='1.6' fill='url(%23g)' opacity='0.58'/%3E%3Cellipse cx='189' cy='149.0' rx='35' ry='1.6' fill='url(%23g)' opacity='0.74'/%3E%3Cellipse cx='1037' cy='151.7' rx='22' ry='1.6' fill='url(%23g)' opacity='0.87'/%3E%3Cellipse cx='1092' cy='157.9' rx='42' ry='1.7' fill='url(%23g)' opacity='0.75'/%3E%3Cellipse cx='166' cy='124.7' rx='24' ry='1.3' fill='url(%23g)' opacity='0.46'/%3E%3Cellipse cx='436' cy='130.6' rx='24' ry='1.4' fill='url(%23g)' opacity='0.77'/%3E%3Cellipse cx='379' cy='126.0' rx='25' ry='1.3' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='1040' cy='209.4' rx='50' ry='2.3' fill='url(%23g)' opacity='0.74'/%3E%3Cellipse cx='947' cy='294.8' rx='63' ry='3.3' fill='url(%23g)' opacity='0.72'/%3E%3Cellipse cx='695' cy='280.5' rx='104' ry='3.2' fill='url(%23g)' opacity='0.52'/%3E%3Cellipse cx='382' cy='114.6' rx='18' ry='1.2' fill='url(%23g)' opacity='0.59'/%3E%3Cellipse cx='-17' cy='292.1' rx='77' ry='3.3' fill='url(%23g)' opacity='0.69'/%3E%3Cellipse cx='225' cy='226.0' rx='75' ry='2.5' fill='url(%23g)' opacity='0.77'/%3E%3Cellipse cx='345' cy='213.8' rx='49' ry='2.4' fill='url(%23g)' opacity='0.68'/%3E%3Cellipse cx='790' cy='111.1' rx='17' ry='1.1' fill='url(%23g)' opacity='0.75'/%3E%3Cellipse cx='240' cy='106.3' rx='15' ry='1.1' fill='url(%23g)' opacity='0.65'/%3E%3Cellipse cx='1200' cy='149.1' rx='39' ry='1.6' fill='url(%23g)' opacity='0.69'/%3E%3Cellipse cx='248' cy='130.6' rx='19' ry='1.4' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='265' cy='204.9' rx='47' ry='2.3' fill='url(%23g)' opacity='0.82'/%3E%3Cellipse cx='495' cy='234.9' rx='45' ry='2.6' fill='url(%23g)' opacity='0.60'/%3E%3Cellipse cx='1094' cy='216.8' rx='50' ry='2.4' fill='url(%23g)' opacity='0.38'/%3E%3Cellipse cx='918' cy='263.5' rx='79' ry='3.0' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='1007' cy='159.7' rx='26' ry='1.7' fill='url(%23g)' opacity='0.39'/%3E%3Cellipse cx='355' cy='158.8' rx='36' ry='1.7' fill='url(%23g)' opacity='0.77'/%3E%3Cellipse cx='226' cy='109.1' rx='17' ry='1.1' fill='url(%23g)' opacity='0.50'/%3E%3Cellipse cx='197' cy='158.4' rx='41' ry='1.7' fill='url(%23g)' opacity='0.33'/%3E%3Cellipse cx='180' cy='111.2' rx='17' ry='1.1' fill='url(%23g)' opacity='0.64'/%3E%3Cellipse cx='887' cy='219.2' rx='47' ry='2.4' fill='url(%23g)' opacity='0.88'/%3E%3Cellipse cx='547' cy='175.0' rx='38' ry='1.9' fill='url(%23g)' opacity='0.62'/%3E%3Cellipse cx='1051' cy='153.1' rx='39' ry='1.6' fill='url(%23g)' opacity='0.87'/%3E%3Cellipse cx='394' cy='120.2' rx='23' ry='1.2' fill='url(%23g)' opacity='0.38'/%3E%3Cellipse cx='128' cy='109.5' rx='17' ry='1.1' fill='url(%23g)' opacity='0.56'/%3E%3Cellipse cx='230' cy='114.4' rx='20' ry='1.2' fill='url(%23g)' opacity='0.39'/%3E%3Cellipse cx='272' cy='205.4' rx='40' ry='2.3' fill='url(%23g)' opacity='0.38'/%3E%3Cellipse cx='172' cy='150.0' rx='29' ry='1.6' fill='url(%23g)' opacity='0.59'/%3E%3Cellipse cx='310' cy='295.2' rx='94' ry='3.3' fill='url(%23g)' opacity='0.90'/%3E%3Cellipse cx='710' cy='137.5' rx='24' ry='1.5' fill='url(%23g)' opacity='0.73'/%3E%3Cellipse cx='882' cy='107.4' rx='17' ry='1.1' fill='url(%23g)' opacity='0.53'/%3E%3Cellipse cx='111' cy='156.6' rx='25' ry='1.7' fill='url(%23g)' opacity='0.85'/%3E%3Cellipse cx='152' cy='119.2' rx='18' ry='1.2' fill='url(%23g)' opacity='0.32'/%3E%3Cellipse cx='245' cy='220.9' rx='69' ry='2.5' fill='url(%23g)' opacity='0.81'/%3E%3Cellipse cx='811' cy='196.5' rx='34' ry='2.2' fill='url(%23g)' opacity='0.85'/%3E%3Cellipse cx='163' cy='170.1' rx='32' ry='1.8' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='530' cy='115.8' rx='21' ry='1.2' fill='url(%23g)' opacity='0.68'/%3E%3Cellipse cx='435' cy='226.6' rx='37' ry='2.5' fill='url(%23g)' opacity='0.82'/%3E%3Cellipse cx='1112' cy='145.2' rx='28' ry='1.5' fill='url(%23g)' opacity='0.85'/%3E%3Cellipse cx='468' cy='177.7' rx='52' ry='1.9' fill='url(%23g)' opacity='0.88'/%3E%3Cellipse cx='618' cy='118.1' rx='20' ry='1.2' fill='url(%23g)' opacity='0.62'/%3E%3Cellipse cx='344' cy='114.7' rx='17' ry='1.2' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='17' cy='292.1' rx='95' ry='3.3' fill='url(%23g)' opacity='0.63'/%3E%3Cellipse cx='895' cy='113.7' rx='16' ry='1.2' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='785' cy='142.5' rx='35' ry='1.5' fill='url(%23g)' opacity='0.48'/%3E%3Cellipse cx='386' cy='114.2' rx='20' ry='1.2' fill='url(%23g)' opacity='0.72'/%3E%3Cellipse cx='691' cy='183.3' rx='56' ry='2.0' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='503' cy='107.8' rx='16' ry='1.1' fill='url(%23g)' opacity='0.33'/%3E%3Cellipse cx='1016' cy='190.4' rx='50' ry='2.1' fill='url(%23g)' opacity='0.47'/%3E%3Cellipse cx='920' cy='116.9' rx='17' ry='1.2' fill='url(%23g)' opacity='0.46'/%3E%3Cellipse cx='653' cy='106.2' rx='17' ry='1.1' fill='url(%23g)' opacity='0.63'/%3E%3Cellipse cx='613' cy='121.1' rx='19' ry='1.3' fill='url(%23g)' opacity='0.41'/%3E%3Cellipse cx='551' cy='125.9' rx='22' ry='1.3' fill='url(%23g)' opacity='0.42'/%3E%3Cellipse cx='521' cy='152.4' rx='37' ry='1.6' fill='url(%23g)' opacity='0.39'/%3E%3Cellipse cx='593' cy='171.8' rx='33' ry='1.9' fill='url(%23g)' opacity='0.44'/%3E%3Cellipse cx='297' cy='172.3' rx='42' ry='1.9' fill='url(%23g)' opacity='0.73'/%3E%3Cellipse cx='647' cy='253.2' rx='78' ry='2.8' fill='url(%23g)' opacity='0.60'/%3E%3Cellipse cx='276' cy='123.1' rx='18' ry='1.3' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='1015' cy='258.9' rx='47' ry='2.9' fill='url(%23g)' opacity='0.61'/%3E%3Cellipse cx='12' cy='157.3' rx='40' ry='1.7' fill='url(%23g)' opacity='0.65'/%3E%3Cellipse cx='450' cy='259.6' rx='44' ry='2.9' fill='url(%23g)' opacity='0.33'/%3E%3Cellipse cx='751' cy='186.9' rx='54' ry='2.0' fill='url(%23g)' opacity='0.64'/%3E%3Cellipse cx='480' cy='182.6' rx='41' ry='2.0' fill='url(%23g)' opacity='0.30'/%3E%3Cellipse cx='1010' cy='229.4' rx='76' ry='2.6' fill='url(%23g)' opacity='0.36'/%3E%3Cellipse cx='950' cy='161.0' rx='29' ry='1.7' fill='url(%23g)' opacity='0.34'/%3E%3Cellipse cx='400' cy='121.8' rx='19' ry='1.3' fill='url(%23g)' opacity='0.69'/%3E%3Cellipse cx='137' cy='149.3' rx='30' ry='1.6' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='386' cy='219.5' rx='36' ry='2.4' fill='url(%23g)' opacity='0.39'/%3E%3Cellipse cx='603' cy='120.7' rx='21' ry='1.2' fill='url(%23g)' opacity='0.38'/%3E%3Cellipse cx='183' cy='151.1' rx='34' ry='1.6' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='931' cy='123.2' rx='21' ry='1.3' fill='url(%23g)' opacity='0.76'/%3E%3Cellipse cx='618' cy='294.8' rx='113' ry='3.3' fill='url(%23g)' opacity='0.86'/%3E%3Cellipse cx='1017' cy='106.8' rx='17' ry='1.1' fill='url(%23g)' opacity='0.57'/%3E%3Cellipse cx='411' cy='119.0' rx='17' ry='1.2' fill='url(%23g)' opacity='0.35'/%3E%3Cellipse cx='716' cy='211.7' rx='37' ry='2.3' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='727' cy='158.5' rx='28' ry='1.7' fill='url(%23g)' opacity='0.84'/%3E%3Cellipse cx='-13' cy='149.1' rx='38' ry='1.6' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='832' cy='139.6' rx='25' ry='1.5' fill='url(%23g)' opacity='0.49'/%3E%3Cellipse cx='672' cy='238.1' rx='77' ry='2.7' fill='url(%23g)' opacity='0.37'/%3E%3Cellipse cx='573' cy='271.3' rx='57' ry='3.1' fill='url(%23g)' opacity='0.34'/%3E%3Cellipse cx='136' cy='138.1' rx='25' ry='1.5' fill='url(%23g)' opacity='0.56'/%3E%3Cellipse cx='188' cy='118.7' rx='17' ry='1.2' fill='url(%23g)' opacity='0.70'/%3E%3Cellipse cx='524' cy='181.5' rx='39' ry='2.0' fill='url(%23g)' opacity='0.49'/%3E%3Cellipse cx='856' cy='222.3' rx='72' ry='2.5' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='247' cy='104.5' rx='40' ry='1.3' fill='url(%23g)' opacity='0.86'/%3E%3Cellipse cx='232' cy='110.5' rx='35' ry='1.4' fill='url(%23g)' opacity='0.84'/%3E%3Cellipse cx='243' cy='116.2' rx='24' ry='1.5' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='232' cy='122.5' rx='29' ry='1.5' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='245' cy='125.6' rx='43' ry='1.6' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='235' cy='132.6' rx='32' ry='1.6' fill='url(%23g)' opacity='0.82'/%3E%3Cellipse cx='231' cy='136.3' rx='24' ry='1.7' fill='url(%23g)' opacity='0.97'/%3E%3Cellipse cx='232' cy='143.2' rx='42' ry='1.7' fill='url(%23g)' opacity='1.00'/%3E%3Cellipse cx='229' cy='148.6' rx='25' ry='1.8' fill='url(%23g)' opacity='0.73'/%3E%3Cellipse cx='226' cy='153.8' rx='26' ry='1.8' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='254' cy='160.3' rx='40' ry='1.9' fill='url(%23g)' opacity='0.82'/%3E%3Cellipse cx='240' cy='165.3' rx='31' ry='2.0' fill='url(%23g)' opacity='0.80'/%3E%3Cellipse cx='232' cy='169.4' rx='46' ry='2.0' fill='url(%23g)' opacity='0.74'/%3E%3Cellipse cx='245' cy='176.8' rx='44' ry='2.1' fill='url(%23g)' opacity='0.76'/%3E%3Cellipse cx='230' cy='181.5' rx='33' ry='2.1' fill='url(%23g)' opacity='0.83'/%3E%3Cellipse cx='256' cy='189.8' rx='45' ry='2.2' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='249' cy='191.7' rx='46' ry='2.2' fill='url(%23g)' opacity='0.84'/%3E%3Cellipse cx='216' cy='199.5' rx='35' ry='2.3' fill='url(%23g)' opacity='0.98'/%3E%3Cellipse cx='258' cy='206.1' rx='49' ry='2.4' fill='url(%23g)' opacity='0.77'/%3E%3Cellipse cx='222' cy='208.8' rx='39' ry='2.4' fill='url(%23g)' opacity='0.90'/%3E%3Cellipse cx='252' cy='217.8' rx='42' ry='2.5' fill='url(%23g)' opacity='0.93'/%3E%3Cellipse cx='242' cy='221.4' rx='29' ry='2.5' fill='url(%23g)' opacity='0.93'/%3E%3Cellipse cx='264' cy='226.1' rx='43' ry='2.6' fill='url(%23g)' opacity='0.79'/%3E%3Cellipse cx='225' cy='231.3' rx='43' ry='2.6' fill='url(%23g)' opacity='0.91'/%3E%3Cellipse cx='214' cy='236.8' rx='41' ry='2.7' fill='url(%23g)' opacity='0.87'/%3E%3Cellipse cx='223' cy='243.6' rx='43' ry='2.7' fill='url(%23g)' opacity='0.70'/%3E%3Cellipse cx='238' cy='248.8' rx='52' ry='2.8' fill='url(%23g)' opacity='0.89'/%3E%3Cellipse cx='239' cy='256.7' rx='37' ry='2.9' fill='url(%23g)' opacity='0.77'/%3E%3Cellipse cx='254' cy='262.6' rx='39' ry='2.9' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='252' cy='266.4' rx='42' ry='3.0' fill='url(%23g)' opacity='0.78'/%3E%3Cellipse cx='271' cy='272.7' rx='38' ry='3.0' fill='url(%23g)' opacity='0.71'/%3E%3Cellipse cx='234' cy='277.0' rx='48' ry='3.1' fill='url(%23g)' opacity='0.76'/%3E%3Cellipse cx='258' cy='284.4' rx='45' ry='3.1' fill='url(%23g)' opacity='0.76'/%3E%3Cellipse cx='225' cy='290.7' rx='52' ry='3.2' fill='url(%23g)' opacity='0.77'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,linear-gradient(0deg,#000 2rem,transparent 4.5rem),var(--fade,linear-gradient(90deg,#000 27%,rgb(0 0 0/.22) 40%,rgb(0 0 0/.22) 90%,#000));
+  -webkit-mask:var(--wet);
+  -webkit-mask-composite:source-in,source-over,source-over;
+  mask:var(--wet);
+  mask-composite:intersect,add,add}
+.stagebox .inner{position:relative;isolation:isolate}
+/* thin veils of cloud behind the heading */
+.stagebox .inner>h2{position:relative;margin-bottom:2.1rem}
+.stagebox .inner>h2::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;translate:-50% 0;top:-.9rem;width:min(100%,50rem);height:4.6rem;
+  background:
+    radial-gradient(17% 10% at 17% 64%,color-mix(in srgb,var(--sky3) 19%,transparent),transparent),
+    radial-gradient(16% 7% at 85% 46%,color-mix(in srgb,var(--sea2) 14%,transparent),transparent),
+    radial-gradient(14% 15% at 80% 68%,color-mix(in srgb,var(--glint) 80%,transparent),transparent),
+    radial-gradient(12% 9% at 23% 40%,color-mix(in srgb,var(--glint) 70%,transparent),transparent),
+    radial-gradient(9% 5% at 91% 76%,color-mix(in srgb,var(--sky3) 16%,transparent),transparent),
+    radial-gradient(closest-side,color-mix(in srgb,var(--rim) 80%,transparent),transparent)}
+.stagebox .inner::before,.stagebox .inner::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--sea2);aspect-ratio:2;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='xMidYMid meet'%3E%3Cpath transform='translate(6 18) scale(1.1)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='1'/%3E%3Cpath transform='translate(62 4) scale(0.7)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='0.75'/%3E%3Cpath transform='translate(88 34) scale(0.45)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='0.55'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='xMidYMid meet'%3E%3Cpath transform='translate(6 18) scale(1.1)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='1'/%3E%3Cpath transform='translate(62 4) scale(0.7)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='0.75'/%3E%3Cpath transform='translate(88 34) scale(0.45)' d='M0 9C6 1 13 1 18 10C23 2 31 0 38 5C30 4 24 7 19 14C15 8 9 6 0 9Z' opacity='0.55'/%3E%3C/svg%3E") center/contain no-repeat}
+.stagebox .inner::before{left:clamp(.4rem,6%,5rem);top:.7rem;width:clamp(3.4rem,9vw,8rem);opacity:.3}
+.stagebox .inner::after{right:clamp(.4rem,9%,7rem);top:1.6rem;width:clamp(2.4rem,5vw,4.6rem);opacity:.22;scale:-1 1}
+.stagebox .wish{background:linear-gradient(170deg,var(--hover),var(--sheet));
+  box-shadow:0 10px 24px -12px var(--shade)}
+.stagebox .wish:hover{background:var(--hover)}
+/* beside a long answer the sheet stays in sight, and a little sky with it */
+@media (min-width:62rem){
+  .stagebox .sheet::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:calc(100% + 1.5rem);height:9rem;
+    background:
+      radial-gradient(42% 7% at 36% 46%,color-mix(in srgb,var(--sky3) 17%,transparent),transparent),
+      radial-gradient(34% 9% at 63% 56%,color-mix(in srgb,var(--glint) 70%,transparent),transparent),
+      radial-gradient(26% 4% at 24% 68%,color-mix(in srgb,var(--sea2) 15%,transparent),transparent),
+      radial-gradient(closest-side,color-mix(in srgb,var(--glint) 26%,transparent),transparent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stagebox::after{animation:stagebox-tide 11s ease-in-out infinite alternate}
+  @keyframes stagebox-tide{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+}
+@media (forced-colors:active){.stagebox::before,.stagebox::after,.stagebox .inner::before,.stagebox .inner::after,.stagebox .inner>h2::before,.stagebox .sheet::after{display:none}}
+/* ===== end of EXAMPLE BOX DECORATION ===== */
+
+/* ===== first screen: what goes wrong is struck out ===== */
+.guess{position:relative;white-space:nowrap;text-decoration:none;color:rgb(255 255 255/.66)}
+.guess svg{position:absolute;left:-2px;top:.52em;width:calc(100% + 4px);height:.55em;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px rgb(45 8 20/.4))}
+.guess path{fill:none;stroke:#f8be78;stroke-width:1.9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.better{white-space:nowrap;text-decoration:none;color:#ffe6a8;font-weight:650}
+@media (forced-colors:active){.guess,.better{color:CanvasText}.guess path{stroke:CanvasText}}
+
+/* ===== the last page: credits, licence and the catch ===== */
+.made{width:min(100% - 2.5rem,72rem);margin:0 auto 2rem;padding-top:3rem}
+.made h2{font-size:1.45rem;text-align:center}
+.made .cols{display:grid;gap:1.4rem 2.5rem;margin-top:1.8rem}
+.made h3{font-size:1rem;border-top:1px solid var(--hair);padding-top:.8rem}
+.made .cols p{margin-top:.5rem;font-size:.98rem}.made .others{margin-top:1.8rem;text-align:center;font-size:.98rem}
+footer{overflow:clip}
+.lastsky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.lastsky i{position:absolute;display:block}.lastsky svg{display:block;width:100%;height:auto}
+.lastsky .puff1{left:-6%;top:3%;width:38vw;opacity:.36}
+.lastsky .puff2{right:-6%;top:10%;width:34vw;opacity:.3}
+.lastsky .puff3{left:24%;bottom:-1.5rem;width:44vw;opacity:.3}
+.lastsky .gull1{left:68%;top:6%;width:clamp(5rem,11vmin,8.5rem);opacity:.5}
+.lastsky .gull2{left:8%;bottom:16%;width:clamp(4rem,8.5vmin,6.8rem);opacity:.38;scale:-1 1}
+@media (max-width:40rem){.made{padding-top:1.5rem;margin-bottom:1.2rem}.made .cols{gap:1rem;margin-top:1.2rem}.lastsky{display:none}}
+@media (min-width:48rem){.made .cols{grid-template-columns:1fr 1fr}footer{min-height:100lvh;display:flex;flex-direction:column;justify-content:center}}
+
+/* the links to the ZIP files stand on the dark box */
+.after,.look{text-wrap:balance}
+
+/* ===== NEON: start ===== */
+/* The 18 skills: five soft twilight constellations under the moon */
+.skills .head{position:relative;margin-bottom:1.5rem}
+
+/* subtle nocturnal filter pills (injected by JS) */
+.skills .sk-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;width:fit-content;max-width:100%;margin:1.45rem auto .5rem;padding:.32rem;border-radius:99px;background:rgb(255 224 206 / .045);border:1px solid rgb(255 206 186 / .15)}
+.skills .sk-pill{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.38rem .95rem;border:1px solid transparent;border-radius:99px;background:transparent;color:#fbefec;font-size:.94rem;font-weight:550;line-height:1.25}
+.skills .sk-pill:hover{background:rgb(255 224 206 / .09);border-color:rgb(255 206 186 / .24)}
+.skills .sk-pill[aria-pressed=true]{background:linear-gradient(155deg,rgb(164 46 80 / .8),rgb(110 32 74 / .88));border-color:rgb(255 198 172 / .56);color:#fff8f3;box-shadow:inset 0 1px 0 rgb(255 232 220 / .24)}
+.skills .sk-pill .sk-dot{width:.4rem;height:.4rem;border-radius:50%;flex:none;background:#ffe9da}
+.skills .sk-pill .sk-dot.m{background:#ffc498;box-shadow:0 0 0 2.5px rgb(255 186 156 / .36)}
+.skills .sk-pill .sk-num{font:600 .86em/1 var(--mono);color:#e4cdd6;padding-left:.1rem}
+.skills .sk-pill[aria-pressed=true] .sk-num{color:#ffe2d2}
+
+/* ringed-star legend badge */
+.skills .tag{display:inline-flex;align-items:center;gap:.42rem;font-size:.86rem;font-weight:600;line-height:1.35;background:rgb(156 48 80 / .44);border:1px solid rgb(255 188 158 / .48);color:#fff4ee;padding:.12rem .66rem .12rem .52rem;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.skills .head .tag{margin-left:.26rem}
+.skills .tag::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:#ffc498;box-shadow:0 0 0 2.5px rgb(255 186 156 / .34);flex:none}
+
+/* soft, blended twilight veil for each group: radial mist fading to zero before every edge */
+.skills .group{position:relative;border-top:0;margin-top:2.1rem;padding:clamp(1.5rem,2.8vw,2.1rem) clamp(.6rem,2vw,1.6rem) clamp(1rem,2vw,1.45rem);
+  background:radial-gradient(18% 58% at 18% 42%,rgb(255 188 152 / .07),transparent 100%),
+    radial-gradient(48% 64% at 50% 0%,rgb(255 224 206 / .044),rgb(255 216 200 / .014) 52%,transparent 100%)}
+.skills .group::before{content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(255 198 172 / .46) 14%,rgb(255 224 206 / .22) 55%,transparent 96%)}
+.skills .group[hidden]{display:none}
+.skills .group:first-of-type{margin-top:2rem}
+
+/* translucent moonlit medallions instead of opaque stickers */
+.skills .chip{width:2.55rem;height:2.55rem;margin-bottom:.75rem;border-radius:13px;color:#fff0e6;
+  background:radial-gradient(circle at 30% 24%,var(--ch1),var(--ch2));
+  border:1px solid var(--ch-rim);
+  box-shadow:inset 0 1px 0 rgb(255 240 230 / .24),0 10px 22px -12px rgb(10 4 22 / .55)}
+.skills .c1{--ch1:rgb(242 126 88 / .44);--ch2:rgb(168 50 72 / .30);--ch-rim:rgb(255 190 156 / .50)}
+.skills .c2{--ch1:rgb(228 100 98 / .42);--ch2:rgb(152 44 84 / .30);--ch-rim:rgb(255 178 166 / .46)}
+.skills .c3{--ch1:rgb(208 88 122 / .42);--ch2:rgb(128 42 98 / .30);--ch-rim:rgb(248 172 186 / .44)}
+.skills .c4{--ch1:rgb(176 80 138 / .42);--ch2:rgb(104 42 110 / .30);--ch-rim:rgb(230 168 202 / .42)}
+.skills .c5{--ch1:rgb(148 86 154 / .42);--ch2:rgb(84 44 118 / .30);--ch-rim:rgb(218 172 218 / .42)}
+
+/* left-rail title, count and inline SVG constellation move together as one piece */
+.skills .group>h3{color:#fff3ec;display:block}
+.skills .sk-title{display:block}
+.skills .sk-sub{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.38rem;margin-bottom:.5rem;font-weight:400;letter-spacing:0}
+.skills .sk-count{font:500 .88rem/1.3 var(--mono);color:#dcc8d2;letter-spacing:.02em;white-space:nowrap}
+.skills .sk-const{display:block;width:min(50%,8.8rem);height:auto;overflow:visible;flex:none}
+.skills .sk-ambient circle{fill:#ffe9da;opacity:.34}
+.skills .sk-lines path{fill:none;stroke:#ffd9c4;stroke-width:1.05;stroke-linecap:round;opacity:.26}
+.skills .sk-lines .sk-faint{opacity:.12;stroke-dasharray:2 4}
+.skills .sk-star .sk-spark{fill:none;stroke:#ffe9da;stroke-width:.85;stroke-linecap:round;opacity:.42}
+.skills .sk-star .sk-core{fill:#ffe9da}
+.skills .sk-star.is-manual .sk-core{fill:#ffc498}
+.skills .sk-star .sk-ring{fill:none;stroke:#ffb490;stroke-width:1.15;opacity:.76}
+.skills .sk-star .sk-bloom{fill:none;stroke:#ffe2cc;stroke-width:1.2;opacity:0;transform:scale(.62)}
+.skills .sk-star .sk-halo{opacity:.7}
+.skills .sk-star.is-lit .sk-bloom{opacity:.92;transform:scale(1)}
+.skills .sk-star.is-lit .sk-halo{opacity:1;transform:scale(1.25)}
+.skills .sk-star.is-lit .sk-spark{opacity:.9;transform:scale(1.2)}
+.skills .sk-star.is-lit .sk-core{fill:#fff8f3}
+.skills .sk-star.is-dim{opacity:.28}
+
+/* skill rows: monospace names, quiet star points, soft hover glow */
+.skills .group dl>div{position:relative;padding:.85rem .9rem .85rem 1.7rem;border-radius:14px;background:transparent}
+.skills .group dl>div[hidden]{display:none}
+.skills .group dl>div+div{border-top:0}
+.skills .group dl>div+div::after{content:"";position:absolute;inset:0 .9rem auto 1.7rem;height:1px;background:linear-gradient(90deg,rgb(255 216 202 / .18),rgb(255 216 202 / .05) 85%,transparent);pointer-events:none}
+.skills .group dl>div::before{content:"";position:absolute;left:.58rem;top:1.38rem;width:.34rem;height:.34rem;border-radius:50%;background:#ffe9da;opacity:.68}
+.skills .group dl>div[data-manual]::before{width:.4rem;height:.4rem;left:.55rem;top:1.35rem;background:#ffc498;opacity:1}
+.skills .group dl>div:hover,.skills .group dl>div:focus-within{background:rgb(255 224 206 / .068)}
+.skills .group dl>div:hover::before,.skills .group dl>div:focus-within::before{opacity:1;transform:scale(1.3)}
+.skills .group dt{gap:.35rem .7rem;font-size:1.05rem}
+.skills .group dt a{display:inline-flex;align-items:center;gap:.3rem;font:600 1.02rem/1.4 var(--mono);color:#fff4ee;text-decoration-color:rgb(255 186 158 / .44);text-underline-offset:.24em}
+.skills .group dt a:hover,.skills .group dt a:focus-visible{color:#fffaf7;text-decoration-color:#ffc498}
+.skills .sk-ext{width:.84rem;height:.84rem;flex:none;fill:none;stroke:#ffb99a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.6;translate:0 -1px}
+.skills .group dt a:hover .sk-ext,.skills .group dt a:focus-visible .sk-ext{opacity:1;transform:translate(2px,-2px)}
+.skills .group dd{margin-top:.22rem;color:#e7d7df;max-width:44em;line-height:1.58}
+
+@media (min-width:62rem){
+  .skills .group{grid-template-columns:17.5rem minmax(0,1fr);gap:2.6rem}
+  .skills .sk-sub{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.85rem;margin-top:.55rem;margin-bottom:0}
+  .skills .sk-const{width:100%;max-width:16.5rem}
+  .skills .group dl>div:first-child{padding-top:.85rem}
+}
+@media (max-width:40rem){
+  .skills .sk-bar{background:none;border:0;padding:0;gap:.45rem;border-radius:0}
+  .skills .sk-pill{padding:.35rem .8rem;font-size:.9rem;background:rgb(255 224 206 / .05);border-color:rgb(255 206 186 / .18)}
+  .skills .group{padding:1.35rem 0 .85rem}
+  .skills .group dl>div{padding:.8rem .4rem .8rem 1.25rem}
+  .skills .group dl>div::before{left:.28rem;top:1.3rem}
+  .skills .group dl>div[data-manual]::before{left:.25rem;top:1.27rem}
+  .skills .group dl>div+div::after{inset:0 .4rem auto 1.25rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .skills .sk-pill,.skills .group dl>div{transition:background-color var(--t1) var(--ease),border-color var(--t1) var(--ease)}
+  .skills .group dl>div::before,.skills .sk-ext,.skills .sk-star,.skills .sk-star .sk-bloom,.skills .sk-star .sk-halo,.skills .sk-star .sk-spark{transition:transform var(--t2) var(--ease),opacity var(--t2) var(--ease)}
+}
+@media (forced-colors:active){
+  .skills .sk-pill[aria-pressed=true]{outline:3px solid}
+  .skills .group::before{display:none}
+}
+/* ===== NEON: end ===== */
+
+/* the joined page: room for the moon under the box and for the evening sun under Levels; one line of words stands beside its sign */
+.move .try{padding-bottom:calc(var(--gap) + 5rem)}
+.move .levels{padding-bottom:calc(4.5rem + var(--gap))}
+@media (max-width:40rem){.wish{align-items:center}}
+/* words that slide in pass before the moon, not behind it */
+.skills>.wrap{position:relative;z-index:1}
+
+/* ===== BOAT (from version 2): path of light, sailing boat, birds low over the water; the box waits lower and fainter ===== */
+.gleam{position:absolute;left:50%;top:72%;width:min(34rem,80vw);height:26%;translate:-50% 0;fill:#ffb08c;filter:blur(1.4px);opacity:.45}
+.sail,.skim{position:absolute;pointer-events:none}
+.sail{left:74%;top:calc(87svh - .75rem);width:clamp(4.4rem,18vmin,12.5rem);translate:-50% -62%;transform-origin:50% 62%}
+.sail svg,.skim svg{display:block;width:100%;height:auto;overflow:visible}
+.skim{left:24%;top:77%;width:clamp(5rem,20vmin,14rem);translate:-50% -50%;fill:#2a0626;filter:blur(.5px);opacity:.9}
+.move .hero{min-height:87svh}
+@media (max-width:40rem){.sail{left:78%;top:calc(93svh - .7rem);width:4.3rem}.skim{left:17%;top:90%;width:4.4rem}.gleam{top:86%;height:12%}.move .hero{min-height:93svh}}
+@media (prefers-reduced-motion:no-preference){
+  .sail-go{animation:sail 24s ease-in-out -6s infinite alternate}
+  .sail-go svg{animation:rock 5.5s ease-in-out infinite alternate;transform-origin:50% 62%}
+  @keyframes sail{from{translate:-22% 0}to{translate:26% -2%}}
+  @keyframes rock{from{rotate:-1.6deg;translate:0 -1px}to{rotate:1.4deg;translate:0 2px}}
+  .skim svg{animation:skim 19s ease-in-out infinite alternate}
+  @keyframes skim{from{translate:-18% 3px}50%{translate:6% -7px}to{translate:34% 1px}}
+  .gleam rect{animation:gleam 6s ease-in-out var(--w,0s) infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes gleam{from{scale:.7 1}to{scale:1.2 1}}
+}
+/* the box is a little narrower; the boat lies as if moored at its upper edge */
+.stagebox{width:min(100% - 1.5rem,66rem)}
+/* ===== end of BOAT ===== */
+/* a low phone window has no open water below the words */
+@media (max-width:40rem) and (max-height:49rem){.sail,.skim{display:none}}
+/* SUNS: start */
+.moon{width:clamp(6.5rem,11vw,10rem)}
+@media(max-width:40rem){.moon{width:5.75rem}}
+/* SUNS: end */
+
+/* ===== LEVEL GLOW: start. The chosen level is a small sky of its own, lit from the lower right, with a halo around it ===== */
+[data-level=thorough]{--gl:255 104 56;--b1:#8a1a30;--b2:#b93030;--b3:#f0703c;--b4:255 190 110;--word:#74102a}
+[data-level=hardcore]{--gl:240 58 122;--b1:#5f0f42;--b2:#a31c5c;--b3:#ea4f86;--b4:255 170 190;--word:#6a0f3b}
+[data-level=extreme]{--lv:light-dark(#6f2c95,#9a55c8);--lv2:light-dark(#431f6b,#5c2a86);--tint:light-dark(#ead6f5,rgb(92 40 130/.55));--gl:150 76 226;--b1:#301457;--b2:#5a2a95;--b3:#9a5be0;--b4:222 184 255;--word:#40196f}
+.tab{position:relative;isolation:isolate;background:radial-gradient(9rem 6.5rem at 2.6rem 1.7rem,rgb(var(--gl)/.13),transparent 72%),var(--card)}
+.tab:not([aria-pressed=true]):hover{background:radial-gradient(12rem 8rem at 2.6rem 1.7rem,rgb(var(--gl)/.24),transparent 74%),var(--hover);border-color:rgb(var(--gl)/.6)}
+.tab[aria-pressed=true]{border-color:rgb(var(--b4)/.75);color:#fff;
+  background:radial-gradient(58% 62% at 106% 120%,rgb(var(--b4)/.85),transparent 74%),radial-gradient(5rem 3.6rem at 2.6rem 1.7rem,rgb(var(--b4)/.5),transparent 72%),linear-gradient(150deg,var(--b1),var(--b2) 58%,var(--b3));
+  box-shadow:inset 0 0 22px rgb(var(--b4)/.28),0 0 12px rgb(var(--gl)/.55)}
+.tab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 0 22px 2px rgb(var(--gl)/.5),0 0 58px 10px rgb(var(--gl)/.34)}
+.tab[aria-pressed=true]::after{opacity:1}
+.tab[aria-pressed=true] :is(b,span,span.who){color:#fff;text-shadow:0 1px 5px rgb(40 5 30/.5)}
+.level .q{color:var(--word)}
+.tab[aria-pressed=true] .sunup{fill:#ffe6c0}.tab[aria-pressed=true] .sunring{stroke:#ffe6c0}.tab[aria-pressed=true] .sealine{stroke:rgb(255 240 225/.8)}
+/* what is drawn in its sky */
+.skyart{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:0}
+.tab[aria-pressed=true] .skyart{opacity:1}
+.skyart svg{position:absolute;right:0;bottom:0;width:23.5rem;height:9.875rem}
+.skyart .st{fill:#fff3de;opacity:.85}.skyart .bd1{fill:none;stroke:#ffe2cc;stroke-width:1.3;stroke-linecap:round;opacity:.75}
+.skyart :is(.ec-red,.ec-flash){position:absolute;inset:0;opacity:0}.skyart .ec-before{opacity:0}
+/* the ground of hardcore, before the flash */
+.skyart .ec-red{--e3:#ea4f86;background:radial-gradient(58% 62% at 106% 120%,rgb(255 170 190/.85),transparent 74%),linear-gradient(150deg,#5f0f42,#a31c5c 58%,var(--e3))}
+@media (max-width:66rem){.skyart .ec-red{--e3:#c2356b}}
+.skyart .ec-flash{background:radial-gradient(circle at calc(100% - 4rem) calc(100% - 6.25rem),#fff,#f3dcff 35%,#d9b0ff)}
+.skyart .ln{fill:none;stroke:#ffe0c4;stroke-width:1.2;stroke-linecap:round}.skyart .fall{opacity:0}
+.tab{min-height:9.875rem}
+/* in narrow cards the words come over the picture: it steps back, and goes where nothing is left for it */
+@media (max-width:22rem){.tab:not([data-level=extreme]) .skyart svg{display:none}}
+@media (min-width:40rem) and (max-width:66rem){.skyart svg{opacity:.38}}
+@media (max-width:66rem){.tab[data-level=thorough]{--b2:#ad2a2e;--b3:#c4452c}.tab[data-level=hardcore]{--b3:#c2356b}.tab[data-level=extreme]{--b3:#8a4bd2}}
+@media (max-width:26rem){.skyart svg{opacity:.62}}
+/* the violet sun stands clear of the words */
+@media (max-width:39.9rem){.tab[data-level=extreme] .skyart svg{opacity:1}}
+/* three narrow cards side by side: here the low sun of thorough lies under the last words */
+@media (min-width:40rem) and (max-width:51rem){.tab[data-level=thorough]{--b3:#b23a26}.tab[data-level=thorough] .skyart svg{opacity:.1}}
+@media (forced-colors:active){.skyart{display:none}}
+.level{border-color:rgb(var(--gl)/.3);box-shadow:0 0 44px -6px rgb(var(--gl)/.3),0 24px 50px -24px var(--shade)}
+.mine .n{box-shadow:0 0 14px rgb(var(--gl)/.6)}
+@media (prefers-reduced-motion:no-preference){
+  .tab::after{transition:opacity .45s var(--ease)}
+  .tab[aria-pressed=true]::after{animation:shine 4.6s ease-in-out .5s infinite alternate}
+  .skyart{transition:opacity .45s var(--ease)}
+  .tab[aria-pressed=true] .t1{animation:wink 3.4s ease-in-out infinite alternate}.tab[aria-pressed=true] .t2{animation:wink 4.3s ease-in-out -2s infinite alternate}.tab[aria-pressed=true] .t3{animation:wink 5.1s ease-in-out -1s infinite alternate}
+  .tab[aria-pressed=true] .fall{animation:fall 8s ease-out calc(1s + var(--ecl)) infinite}
+  .tab[aria-pressed=true] .dr{animation:sky-drift 17s ease-in-out infinite alternate}.tab[aria-pressed=true] .dr2{animation-duration:23s;animation-direction:alternate-reverse}
+  .tab[aria-pressed=true] .fl1{animation:sky-glide 13s ease-in-out infinite alternate}
+  .tab[aria-pressed=true] .gl{animation:shimmer 3.2s ease-in-out infinite alternate;transform-origin:331px 150px}
+  .tab[aria-pressed=true] .bo{animation:float 5.5s ease-in-out infinite alternate;transform-origin:290px 142px}
+  @keyframes sky-drift{from{transform:translateX(-9px)}to{transform:translateX(10px)}}
+  @keyframes sky-glide{from{transform:translate(8px,3px)}to{transform:translate(-22px,-4px)}}
+  @keyframes shimmer{from{transform:scaleX(.82);opacity:.75}to{transform:scaleX(1.1)}}
+  @keyframes float{from{transform:translateX(-3px) rotate(-2deg)}to{transform:translateX(4px) rotate(2deg)}}
+  /* extreme is chosen, once: the moon covers the sun (--ecl), a flash (--flash) turns the sky of hardcore violet, and the two are a violet sun */
+  :root{--ecl:.85s;--flash:.1s;--ec-gap:.35}
+  .tab[data-level=extreme] .skyart{transition:none}
+  .tab[data-level=extreme][aria-pressed=true]{animation:ec-edge var(--ecl) step-end}
+  .tab[aria-pressed=true] :is(.ec-red,.ec-before){animation:ec-seen var(--ecl) step-end}
+  .tab[aria-pressed=true] .ec-disc{animation:ec-disc var(--ecl) linear}
+  .tab[aria-pressed=true] .ec-ring{animation:ec-ring var(--ecl) linear}
+  .tab[aria-pressed=true] .ec-flash{animation:ec-flash var(--flash) ease-out calc(var(--ecl) - var(--flash)*.3)}
+  .tab[aria-pressed=true] .ec-after{animation:ec-after .55s ease-out var(--ecl) backwards;transform-origin:312px 58px}
+  .tab[aria-pressed=true] .ec-stars{animation:ec-stars .6s ease-out var(--ecl) backwards}
+  @keyframes ec-edge{from,to{border-color:rgb(255 170 190/.75);box-shadow:inset 0 0 22px rgb(255 170 190/.28),0 0 16px rgb(240 58 122/.8)}}
+  @keyframes ec-seen{from,to{opacity:1}}
+  /* the moon already covers a part of the sun when it begins; --ec-gap is how far away it starts */
+  @keyframes ec-disc{from{transform:translate(calc(var(--ec-gap)*-20px),calc(var(--ec-gap)*10.500px))}82%,to{transform:none}}
+  @keyframes ec-ring{from,74%{opacity:0}90%,to{opacity:1}}
+  @keyframes ec-flash{from{opacity:0}30%{opacity:.92}to{opacity:0}}
+  @keyframes ec-after{from{opacity:0;transform:scale(1.125)}1%{opacity:1}to{transform:none}}
+  @keyframes ec-stars{from{opacity:0}}
+  @keyframes wink{from{opacity:.95}to{opacity:.3}}
+  @keyframes fall{0%{opacity:0;transform:translate(-26px,-12px)}2%{opacity:.95}8%,100%{opacity:0;transform:translate(34px,15px)}}
+  @keyframes shine{from{opacity:1}to{opacity:.62}}
+}
+/* the ring of the keyboard in the colours of its place */
+.tab:focus-visible{outline-color:rgb(var(--gl))}.hero :focus-visible{outline-color:#ffc79a}
+/* ===== LEVEL GLOW: end ===== */
+
+/* ===== the box "Which one to use": four cards, each with its words, the skills it leads to, and a view. From the start the box
+   is as high as at the next questions, so nothing jumps ===== */
+.stagebox .wish{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.wish>span:first-child{padding:1.1rem 1.2rem .95rem}
+.wish small{display:block;margin-top:.35rem;font-weight:500;font-size:.95rem;line-height:1.4;color:var(--soft)}
+.leads{display:flex;flex:none;flex-wrap:wrap;gap:.15rem .9rem;margin-inline:1.2rem;padding:.8rem 0 .9rem;border-top:1px solid var(--edge)}
+.leads code{font-size:.88rem;line-height:1.55;color:var(--link);font-weight:500}
+.view{flex:none;display:block;overflow:hidden;height:8rem;margin-top:auto;-webkit-mask:linear-gradient(transparent,#000 27%);mask:linear-gradient(transparent,#000 27%)}
+.view{position:relative}.stagebox .wish .view svg{all:unset;display:block;position:absolute;inset:auto 0 0;width:100%;height:8.6rem}
+.day0{background:#f8dcd6}.day1{background:#fde4d0}.day2{background:#fff3d8}.day3{background:#fbdcae}
+.view{--far:#e2979d;--near:#cc7887;--ink2:#7b2b50}
+/* the arrow says that a card can be pressed */
+.stagebox .wish .view .go{inset:auto .5rem .5rem auto;width:1rem;height:1rem;padding:.38rem;border-radius:50%;background:#fff;fill:none;stroke:#a01734;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 .15rem .5rem rgb(90 20 40/.22)}
+.wish:hover .go,.wish:focus-visible .go{background:#a01734!important;stroke:#fff!important}
+.stagebox:has(.wishes) .inner>h2{margin-bottom:.9rem}
+@media (min-width:62rem){
+  .stagebox{min-height:clamp(33rem,66svh,40rem)}.stagebox:has(.wishes){display:grid}
+  .stagebox:has(.wishes) .inner{display:flex;flex-direction:column;padding-bottom:5rem;width:100%;box-sizing:border-box}
+  .stagebox:has(.wishes)::before,.stagebox:has(.wishes)::after{height:8.5rem}
+  .stagebox:has(.wishes) #stage{flex:1;display:flex;flex-direction:column}
+  .stagebox:has(.wishes) .wishes{flex:1}
+  .firstq{margin-bottom:.9rem}.leads{flex-direction:column;flex:1}.view{flex:none;height:10.5rem}
+}
+@media (min-width:40rem) and (max-width:61.99rem){.view{height:12.5rem}.stagebox .wish .view svg{height:11.4rem}}
+/* one under the other: the view stands at the side, so that all four fit on about one screen */
+@media (max-width:39.99rem){
+  .stagebox .wish{display:grid;grid-template-columns:minmax(0,1fr) 6.75rem;grid-template-rows:auto 1fr;align-items:stretch}
+  .stagebox .wishes{gap:.7rem}.wish>span:first-child{padding:.85rem .6rem .6rem 1rem}
+  .leads{flex-direction:column;margin-inline:1rem .6rem;padding:.5rem 0 .75rem;gap:0 .8rem}.leads code{font-size:.84rem}
+  .view{grid-area:1/2/3/3;height:auto;margin:0;min-width:0;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+  .stagebox .wish .view svg{inset:auto auto 0 50%;width:10.4rem;height:6.5rem;translate:-50% 0}
+  .stagebox .wish .view .go{inset:.7rem .7rem auto auto;translate:none;width:1rem;height:1rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .view .put{transition:transform var(--t3) var(--ease)}.wish:hover .put,.wish:focus-visible .put{transform:translate(-5px,-3px)}
+}
+/* the ways to install stand in a row under the line */
+.ways{margin-top:.9rem;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.way{flex:0 1 auto;max-width:none;min-height:44px;padding:.35rem 1.1rem;border-radius:2rem;text-align:center}
+.panel .way{background:rgb(43 12 42/.5);border-color:rgb(255 214 196/.34)}
+.waynote{margin-top:.8rem;min-height:3.2em}
+@media (max-width:40rem){.sail,.skim{display:none}}
+.apps{margin-top:1.6rem}.apps .waylist{justify-content:flex-start;margin-bottom:.9rem}.apps .less{margin-top:.5rem;opacity:.85}
+.apps .way{background:rgb(255 236 226/.07);border-color:rgb(255 200 180/.34);color:inherit}.apps .way[aria-pressed=true]{background:var(--go);border-color:transparent}
+.way b{font-weight:650}
+body{font-weight:500}
+h1,h2{font-weight:700}
+/* all five words in the navigation also on a phone that has the room */
+@media (min-width:22rem) and (max-width:39.99rem){.wide{display:inline-flex!important}.top a{padding:0 .58rem;font-size:.95rem}.top nav{gap:0}}
+
+/* ===== headings: a fading line to the left and right, and little else around them ===== */
+:is(#h-begin,#h-levels,#h-skills,#h-limits,.made h2){display:flex;align-items:center;justify-content:center;gap:clamp(.7rem,2vw,1.3rem);max-width:none}
+:is(#h-begin,#h-levels,#h-skills,#h-limits,.made h2)::before,:is(#h-begin,#h-levels,#h-skills,#h-limits,.made h2)::after{content:"";flex:1 1 0;max-width:7rem;min-width:.9rem;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--dash,#e2604a))}
+:is(#h-begin,#h-levels,#h-skills,#h-limits,.made h2)::after{transform:scaleX(-1)}
+:is(#h-begin,#h-skills){--dash:#ffc79a}
+.begin .row{border-top:0;padding-top:0}
+.begin .row.apps{padding-top:1.6rem;border-top:1px solid;border-image:linear-gradient(90deg,transparent,rgb(255 198 172/.4) 14%,rgb(255 224 206/.2) 55%,transparent 96%) 1}
+.move .limits{padding-bottom:4rem}
+.why h2{font-size:clamp(1.45rem,1.25rem + .6vw,1.75rem)}
+.why .wrap{padding-top:2.6rem;border-top:1px solid;border-image:linear-gradient(90deg,transparent,rgb(184 72 106/.4) 18%,rgb(238 138 112/.5) 50%,rgb(184 72 106/.4) 82%,transparent) 1}
+.out{display:inline-flex;align-items:center;min-height:46px;margin-top:.9rem;padding:.3rem 1.2rem;border:1px solid var(--link);border-radius:1.5rem;font-weight:650;text-decoration:none}.out:hover{background:var(--card)}
+/* the files for chat apps */
+#app-get{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.get{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.2rem 1.1rem;border-radius:99px;background:var(--go);color:#fff!important;font-weight:650;text-decoration:none}.get:hover{filter:brightness(1.12)}
+.get svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.get small{font-size:.8rem;opacity:.9}
+/* programs and their models */
+.logo{width:1.15em;height:1.15em;fill:currentColor;flex:none}.top .gh{gap:.4rem}
+.tools{list-style:none;margin:1.8rem auto 0;padding:0;display:grid;gap:.2rem;max-width:58rem}
+.tools>li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1rem}
+.tools>li>a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;font-weight:650;text-decoration:none;color:var(--ink)}.tools>li>a:hover{color:var(--link);text-decoration:underline}.tools .logo{width:1.45rem;height:1.45rem;color:var(--link)}
+.tools details{display:contents}
+.tools summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem;font-size:.92rem;font-weight:600;color:var(--link)}.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.12rem}.tools [open]>summary::after{rotate:225deg;translate:0 .1rem}
+.pop{font-size:.95rem;line-height:1.6;font-weight:600;background:var(--b);color:var(--t,#fff)}
+/* the colours of the makers' own logos, darkened or with dark words where white could not be read */
+.p-claude{--b:#d97757;--t:#200c05}.p-openai,.p-opencode{--b:#0d0d0d}.p-orca{--b:#191919}
+.p-google{--b:#1a66d6;background:linear-gradient(90deg,#3186ff,#00b95c 34%,#fbbc04 67%,#fc413d) top/100% 4px no-repeat,var(--b)}.pop ul{list-style:none;margin:0;padding:0}.pop p{margin:0}
+@media (max-width:47.99rem){.tools>li+li{border-top:1px solid var(--hair)}.pop{margin:.1rem 0 .8rem 2rem;padding:.6rem 1rem;border-radius:var(--r);justify-self:start}.tools details{display:block;position:static}.tools details[open]{grid-column:1/-1;display:grid}.tools [open]>summary{justify-self:end;margin-top:-44px}}
+@media (min-width:48rem){.tools{grid-template-columns:repeat(5,auto);justify-content:space-between}.tools>li{display:flex;flex-direction:column;gap:0;text-align:center}.tools details{display:block;position:relative}
+  .pop{position:absolute;z-index:5;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:14rem;padding:.7rem 1.1rem;border-radius:var(--r);box-shadow:0 .8rem 2rem rgb(110 40 50/.2)}
+  .tools>li:first-child .pop{left:0;translate:none}.tools>li:last-child .pop{left:auto;right:0;translate:none}
+  .made .cols{grid-template-columns:1fr 1fr;max-width:58rem;margin-inline:auto}}
+.made h3{border-top:0;padding-top:0}
+@media (max-width:40rem){footer .wrap a,.made .others a{display:inline-flex;align-items:center;min-height:44px}}
+
+@media (max-width:39.99rem){.stagebox .wish .day1 svg:not(.go),.stagebox .wish .day2 svg:not(.go){width:8.6rem;height:5.375rem;translate:calc(-50% + .35rem) 0}.stagebox .wish .day2 svg:not(.go){width:8.2rem;height:5.125rem;translate:calc(-50% + 1rem) 0}}
+/* the traffic in the noon card: the streets wait while the avenue drives, then the other way round */
+.view .ea{animation:ea 16s ease-in-out infinite}.view .we{animation:we 16s ease-in-out infinite}
+.view .up{transform-origin:163.2px -50px;transform:scale(.81);animation:up 16s linear infinite}.view .u2{transform:scale(.735);animation-name:up2}.view .d1{transform:scale(.785);animation-name:dn}.view .d2{transform:scale(1);animation-name:dn2}
+@keyframes ea{0%,46%{translate:0}70%{translate:250px}70.01%{translate:-190px}92%,100%{translate:0}}
+@keyframes we{0%,48%{translate:0}72%{translate:-250px}72.01%{translate:130px}90%,100%{translate:0}}
+@keyframes up{0%{transform:scale(1.2)}8%{transform:scale(.89)}18%{transform:scale(.76)}30%,100%{transform:scale(.6)}}
+@keyframes up2{0%,7%{transform:scale(1.2)}15%{transform:scale(.89)}25%{transform:scale(.76)}37%,100%{transform:scale(.6)}}
+@keyframes dn{0%{transform:scale(.6)}12%{transform:scale(.76)}22%{transform:scale(.89)}30%,100%{transform:scale(1.2)}}
+@keyframes dn2{0%,10%{transform:scale(.6)}22%{transform:scale(.76)}32%{transform:scale(.89)}40%,100%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.view .ea,.view .we,.view .up{animation:none}}
